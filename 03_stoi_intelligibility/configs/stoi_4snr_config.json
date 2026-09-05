@@ -1,0 +1,32 @@
+{
+  "stage": "03_stoi_intelligibility",
+  "metric": {
+    "name": "Short-Time Objective Intelligibility",
+    "implementation": "pystoi.stoi",
+    "variant": "classical",
+    "extended": false,
+    "target_sample_rate_hz": 22050,
+    "clean_reference_policy": "Pair each noisy utterance with the clean stimulus from the same condition, speaker, and sentence."
+  },
+  "stimuli": {
+    "huggingface_dataset": "yang-chao/tts-intelligibility-stimuli",
+    "clean_manifest": "manifests/clean_stimuli_manifest.csv",
+    "noisy_manifest": "manifests/noisy_ssn_4snr_manifest.csv",
+    "snr_db": [
+      -6,
+      -3,
+      0,
+      3
+    ],
+    "n_conditions": 10,
+    "n_speakers": 10,
+    "n_sentences_per_speaker": 80,
+    "n_noisy_stimuli": 32000
+  },
+  "retained_outputs": {
+    "sentence_level_scores": "02_descriptive_stoi_analysis/analysis_inputs/stoi_scores_4snr.csv",
+    "condition_snr_summary": "02_descriptive_stoi_analysis/summaries/summary_by_condition_snr.csv",
+    "snr_range_table": "02_descriptive_stoi_analysis/summaries/stoi_range_by_snr.csv",
+    "figure": "02_descriptive_stoi_analysis/figures/stoi_by_speech_condition_and_snr.png"
+  }
+}

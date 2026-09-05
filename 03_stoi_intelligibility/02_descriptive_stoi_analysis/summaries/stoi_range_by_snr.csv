@@ -1,0 +1,5 @@
+snr_db,snr_label,lowest_condition_id,lowest_condition_label,lowest_mean_stoi,highest_condition_id,highest_condition_label,highest_mean_stoi,range_stoi
+-6,-6,elevenlabs_clone,ElevenLabs clone,0.560388,cosyvoice3_zeroshot,CosyVoice3 zero-shot,0.613960,0.053572
+-3,-3,elevenlabs_clone,ElevenLabs clone,0.625455,cosyvoice3_zeroshot,CosyVoice3 zero-shot,0.679214,0.053759
+0,0,elevenlabs_clone,ElevenLabs clone,0.697667,cosyvoice3_zeroshot,CosyVoice3 zero-shot,0.746914,0.049247
+3,+3,elevenlabs_clone,ElevenLabs clone,0.769814,cosyvoice3_zeroshot,CosyVoice3 zero-shot,0.810589,0.040775

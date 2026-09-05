@@ -1,0 +1,81 @@
+canonical_sentence_id,source_sentence_id,source_file,aru_list,aru_sentence,reference_transcript,keyword_1,keyword_2,keyword_3,keyword_4,keyword_5,notes
+S001,1,ARU_Fs=65536Hz_Standard speech - List 1 - Sentence 5 - Version 1_0.wav,1,5,rice is often served in round bowls,rice,often,served,round,bowls,source_majority_count=80
+S002,2,ARU_Fs=65536Hz_Standard speech - List 2 - Sentence 4 - Version 1_0.wav,2,4,kick the ball straight and follow through,kick,ball,straight,follow,through,source_majority_count=80
+S003,3,ARU_Fs=65536Hz_Standard speech - List 2 - Sentence 5 - Version 1_0.wav,2,5,help the woman get back to her feet,help,woman,get,back,feet,source_majority_count=80
+S004,4,ARU_Fs=65536Hz_Standard speech - List 3 - Sentence 2 - Version 1_0.wav,3,2,the fish twisted and turned on the bent hook,fish,twisted,turned,bent,hook,source_majority_count=80
+S005,5,ARU_Fs=65536Hz_Standard speech - List 3 - Sentence 6 - Version 1_0.wav,3,6,two blue fish swam in the tank,two,blue,fish,swam,tank,source_majority_count=80
+S006,6,ARU_Fs=65536Hz_Standard speech - List 4 - Sentence 1 - Version 1_0.wav,4,1,hoist the load to your left shoulder,hoist,load,your,left,shoulder,source_majority_count=80
+S007,7,ARU_Fs=65536Hz_Standard speech - List 4 - Sentence 9 - Version 1_0.wav,4,9,the meal was cooked before the bell rang,meal,cooked,before,bell,rang,source_majority_count=80
+S008,8,ARU_Fs=65536Hz_Standard speech - List 5 - Sentence 4 - Version 1_0.wav,5,4,the wide road shimmered in the hot sun,wide,road,shimmered,hot,sun,source_majority_count=80
+S009,9,ARU_Fs=65536Hz_Standard speech - List 5 - Sentence 6 - Version 1_0.wav,5,6,lift the square stone over the fence,lift,square,stone,over,fence,source_majority_count=80
+S010,10,ARU_Fs=65536Hz_Standard speech - List 6 - Sentence 9 - Version 1_0.wav,6,9,place a rosebush near the porch steps,place,rosebush,near,porch,steps,source_majority_count=79
+S011,11,ARU_Fs=65536Hz_Standard speech - List 8 - Sentence 6 - Version 1_0.wav,8,6,a tame squirrel makes a nice pet,tame,squirrel,makes,nice,pet,source_majority_count=80
+S012,12,ARU_Fs=65536Hz_Standard speech - List 8 - Sentence 9 - Version 1_0.wav,8,9,the pearl was worn in a thin silver ring,pearl,worn,thin,silver,ring,source_majority_count=80
+S013,13,ARU_Fs=65536Hz_Standard speech - List 9 - Sentence 2 - Version 1_0.wav,9,2,see the cat glaring at the scared mouse,see,cat,glaring,scared,mouse,source_majority_count=80
+S014,14,ARU_Fs=65536Hz_Standard speech - List 9 - Sentence 6 - Version 1_0.wav,9,6,the grass curled around the fence post,grass,curled,around,fence,post,source_majority_count=80
+S015,15,ARU_Fs=65536Hz_Standard speech - List 9 - Sentence 8 - Version 1_0.wav,9,8,men strive but seldom get rich,men,strive,seldom,get,rich,source_majority_count=80
+S016,16,ARU_Fs=65536Hz_Standard speech - List 10 - Sentence 8 - Version 1_0.wav,10,8,a tusk is used to make costly gifts,tusk,used,make,costly,gifts,source_majority_count=80
+S017,17,ARU_Fs=65536Hz_Standard speech - List 10 - Sentence 10 - Version 1_0.wav,10,10,the bill was paid every third week,bill,paid,every,third,week,source_majority_count=80
+S018,18,ARU_Fs=65536Hz_Standard speech - List 11 - Sentence 4 - Version 1_0.wav,11,4,open the crate but don't break the glass,open,crate,dont,break,glass,source_majority_count=80
+S019,19,ARU_Fs=65536Hz_Standard speech - List 11 - Sentence 5 - Version 1_0.wav,11,5,add the sum to the product of these three,add,sum,product,these,three,source_majority_count=80
+S020,20,ARU_Fs=65536Hz_Standard speech - List 11 - Sentence 6 - Version 1_0.wav,11,6,thieves who rob friends deserve jail,thieves,rob,friends,deserve,jail,source_majority_count=80
+S021,21,ARU_Fs=65536Hz_Standard speech - List 13 - Sentence 8 - Version 1_0.wav,13,8,the wharf could be seen at the farther shore,wharf,could,seen,farther,shore,source_majority_count=80
+S022,22,ARU_Fs=65536Hz_Standard speech - List 14 - Sentence 1 - Version 1_0.wav,14,1,a cramp is no small danger on a swim,cramp,small,danger,on,swim,source_majority_count=79
+S023,23,ARU_Fs=65536Hz_Standard speech - List 14 - Sentence 4 - Version 1_0.wav,14,4,two plus seven is less than ten,two,plus,seven,less,ten,source_majority_count=80
+S024,24,ARU_Fs=65536Hz_Standard speech - List 14 - Sentence 6 - Version 1_0.wav,14,6,bring your problems to the wise chief,bring,your,problems,wise,chief,source_majority_count=80
+S025,25,ARU_Fs=65536Hz_Standard speech - List 14 - Sentence 9 - Version 1_0.wav,14,9,we frown when events take a bad turn,frown,events,take,bad,turn,source_majority_count=80
+S026,26,ARU_Fs=65536Hz_Standard speech - List 15 - Sentence 5 - Version 1_0.wav,15,5,these thistles bend in a high wind,these,thistles,bend,high,wind,source_majority_count=80
+S027,27,ARU_Fs=65536Hz_Standard speech - List 16 - Sentence 4 - Version 1_0.wav,16,4,the coffee stand is too high for the couch,coffee,stand,too,high,couch,source_majority_count=80
+S028,28,ARU_Fs=65536Hz_Standard speech - List 16 - Sentence 6 - Version 1_0.wav,16,6,the pencils have all been used,pencils,have,all,been,used,source_majority_count=80
+S029,29,ARU_Fs=65536Hz_Standard speech - List 16 - Sentence 10 - Version 1_0.wav,16,10,the sofa cushion is red and of light weight,sofa,cushion,red,light,weight,source_majority_count=80
+S030,30,ARU_Fs=65536Hz_Standard speech - List 17 - Sentence 2 - Version 1_0.wav,17,2,at that high level the air is pure,at,high,level,air,pure,source_majority_count=80
+S031,31,ARU_Fs=65536Hz_Standard speech - List 18 - Sentence 1 - Version 1_0.wav,18,1,steam hissed from the broken valve,steam,hissed,from,broken,valve,source_majority_count=79
+S032,32,ARU_Fs=65536Hz_Standard speech - List 18 - Sentence 3 - Version 1_0.wav,18,3,there was a sound of dry leaves outside,there,sound,dry,leaves,outside,source_majority_count=80
+S033,33,ARU_Fs=65536Hz_Standard speech - List 18 - Sentence 5 - Version 1_0.wav,18,5,torn scraps littered the stone floor,torn,scraps,littered,stone,floor,source_majority_count=79
+S034,34,ARU_Fs=65536Hz_Standard speech - List 18 - Sentence 8 - Version 1_0.wav,18,8,the new girl was fired today at noon,new,girl,fired,today,noon,source_majority_count=80
+S035,35,ARU_Fs=65536Hz_Standard speech - List 19 - Sentence 1 - Version 1_0.wav,19,1,acid burns holes in wool cloth,acid,burns,holes,wool,cloth,source_majority_count=80
+S036,36,ARU_Fs=65536Hz_Standard speech - List 19 - Sentence 2 - Version 1_0.wav,19,2,fairy tales should be fun to write,fairy,tales,should,fun,write,source_majority_count=80
+S037,37,ARU_Fs=65536Hz_Standard speech - List 19 - Sentence 7 - Version 1_0.wav,19,7,we admire and love a good cook,we,admire,love,good,cook,source_majority_count=80
+S038,38,ARU_Fs=65536Hz_Standard speech - List 19 - Sentence 8 - Version 1_0.wav,19,8,there the flood mark is ten inches,there,flood,mark,ten,inches,source_majority_count=80
+S039,39,ARU_Fs=65536Hz_Standard speech - List 21 - Sentence 3 - Version 1_0.wav,21,3,float the soap on top of the bath water,float,soap,top,bath,water,source_majority_count=80
+S040,40,ARU_Fs=65536Hz_Standard speech - List 21 - Sentence 4 - Version 1_0.wav,21,4,a blue crane is a tall wading bird,blue,crane,tall,wading,bird,source_majority_count=80
+S041,41,ARU_Fs=65536Hz_Standard speech - List 22 - Sentence 10 - Version 1_0.wav,22,10,the wreck occurred by the bank on main street,wreck,occurred,bank,main,street,source_majority_count=79; manual_fix_kw1:h ad49->wreck
+S042,42,ARU_Fs=65536Hz_Standard speech - List 23 - Sentence 1 - Version 1_0.wav,23,1,a pencil with black lead writes best,pencil,black,lead,writes,best,source_majority_count=80
+S043,43,ARU_Fs=65536Hz_Standard speech - List 24 - Sentence 4 - Version 1_0.wav,24,4,they floated on the raft to sun their white backs,floated,raft,sun,white,backs,source_majority_count=80
+S044,44,ARU_Fs=65536Hz_Standard speech - List 24 - Sentence 7 - Version 1_0.wav,24,7,some ads serve to cheat buyers,some,ads,serve,cheat,buyers,source_majority_count=80
+S045,45,ARU_Fs=65536Hz_Standard speech - List 24 - Sentence 8 - Version 1_0.wav,24,8,jerk the rope and the bell rings weakly,jerk,rope,bell,rings,weakly,source_majority_count=80
+S046,46,ARU_Fs=65536Hz_Standard speech - List 25 - Sentence 4 - Version 1_0.wav,25,4,add salt before you fry the egg,add,salt,before,fry,egg,source_majority_count=80
+S047,47,ARU_Fs=65536Hz_Standard speech - List 25 - Sentence 10 - Version 1_0.wav,25,10,jump the fence and hurry up the bank,jump,fence,hurry,up,bank,source_majority_count=80
+S048,48,ARU_Fs=65536Hz_Standard speech - List 26 - Sentence 1 - Version 1_0.wav,26,1,yell and clap as the curtain slides back,yell,clap,curtain,slides,back,source_majority_count=80
+S049,49,ARU_Fs=65536Hz_Standard speech - List 26 - Sentence 6 - Version 1_0.wav,26,6,the houses are built of red clay bricks,houses,built,red,clay,bricks,source_majority_count=79
+S050,50,ARU_Fs=65536Hz_Standard speech - List 27 - Sentence 4 - Version 1_0.wav,27,4,we are sure that one war is enough,sure,that,one,war,enough,source_majority_count=80
+S051,51,ARU_Fs=65536Hz_Standard speech - List 27 - Sentence 6 - Version 1_0.wav,27,6,the rude laugh filled the empty room,rude,laugh,filled,empty,room,source_majority_count=80
+S052,52,ARU_Fs=65536Hz_Standard speech - List 28 - Sentence 1 - Version 1_0.wav,28,1,the horse trotted around the field at a brisk pace,horse,trotted,field,brisk,pace,source_majority_count=80
+S053,53,ARU_Fs=65536Hz_Standard speech - List 28 - Sentence 2 - Version 1_0.wav,28,2,find the twin who stole the pearl necklace,find,twin,stole,pearl,necklace,source_majority_count=79
+S054,54,ARU_Fs=65536Hz_Standard speech - List 31 - Sentence 6 - Version 1_0.wav,31,6,the tube was blown and the tire flat and useless,tube,blown,tire,flat,useless,source_majority_count=80
+S055,55,ARU_Fs=65536Hz_Standard speech - List 31 - Sentence 7 - Version 1_0.wav,31,7,it is late morning on the old wall clock,late,morning,old,wall,clock,source_majority_count=80
+S056,56,ARU_Fs=65536Hz_Standard speech - List 31 - Sentence 9 - Version 1_0.wav,31,9,the last switch cannot be turned off,last,switch,cannot,turned,off,source_majority_count=80
+S057,57,ARU_Fs=65536Hz_Standard speech - List 32 - Sentence 6 - Version 1_0.wav,32,6,the nozzle of the fire hose was bright brass,nozzle,fire,hose,bright,brass,source_majority_count=80
+S058,58,ARU_Fs=65536Hz_Standard speech - List 32 - Sentence 10 - Version 1_0.wav,32,10,men think and plan and sometimes act,men,think,plan,sometimes,act,source_majority_count=80
+S059,59,ARU_Fs=65536Hz_Standard speech - List 33 - Sentence 1 - Version 1_0.wav,33,1,fill the ink jar with sticky glue,fill,ink,jar,sticky,glue,source_majority_count=80
+S060,60,ARU_Fs=65536Hz_Standard speech - List 33 - Sentence 4 - Version 1_0.wav,33,4,pack the records in a neat thin case,pack,records,neat,thin,case,source_majority_count=80
+S061,61,ARU_Fs=65536Hz_Standard speech - List 33 - Sentence 9 - Version 1_0.wav,33,9,glass will clink when struck by metal,glass,will,clink,struck,metal,source_majority_count=80
+S062,62,ARU_Fs=65536Hz_Standard speech - List 34 - Sentence 8 - Version 1_0.wav,34,8,the zones merge in the central part of town,zones,merge,central,part,town,source_majority_count=80
+S063,63,ARU_Fs=65536Hz_Standard speech - List 34 - Sentence 9 - Version 1_0.wav,34,9,a gem in the rough needs work to polish,gem,rough,needs,work,polish,source_majority_count=80
+S064,64,ARU_Fs=65536Hz_Standard speech - List 34 - Sentence 10 - Version 1_0.wav,34,10,code is used when secrets are sent,code,used,when,secrets,sent,source_majority_count=80
+S065,65,ARU_Fs=65536Hz_Standard speech - List 35 - Sentence 6 - Version 1_0.wav,35,6,"let it burn, it gives us warmth and comfort",let,burn,gives,warmth,comfort,source_majority_count=80
+S066,66,ARU_Fs=65536Hz_Standard speech - List 36 - Sentence 6 - Version 1_0.wav,36,6,just hoist it up and take it away,just,up,hoist,take,away,source_majority_count=80
+S067,67,ARU_Fs=65536Hz_Standard speech - List 36 - Sentence 10 - Version 1_0.wav,36,10,it takes a good trap to capture a bear,takes,good,trap,capture,bear,source_majority_count=80
+S068,68,ARU_Fs=65536Hz_Standard speech - List 37 - Sentence 9 - Version 1_0.wav,37,9,he crawled with care along the ledge,crawled,with,care,along,ledge,source_majority_count=80
+S069,69,ARU_Fs=65536Hz_Standard speech - List 38 - Sentence 4 - Version 1_0.wav,38,4,the fur of cats goes by many names,fur,cats,goes,many,names,source_majority_count=80
+S070,70,ARU_Fs=65536Hz_Standard speech - List 38 - Sentence 8 - Version 1_0.wav,38,8,a sash of gold silk will trim her dress,sash,gold,silk,trim,dress,source_majority_count=80
+S071,71,ARU_Fs=65536Hz_Standard speech - List 39 - Sentence 5 - Version 1_0.wav,39,5,fake stones shine but cost little,fake,stones,shine,cost,little,source_majority_count=80
+S072,72,ARU_Fs=65536Hz_Standard speech - List 40 - Sentence 2 - Version 1_0.wav,40,2,a lathe cuts and trims any wood,lathe,cuts,trims,any,wood,source_majority_count=80
+S073,73,ARU_Fs=65536Hz_Standard speech - List 41 - Sentence 3 - Version 1_0.wav,41,3,no cement will hold hard wood,no,cement,hold,hard,wood,source_majority_count=80
+S074,74,ARU_Fs=65536Hz_Standard speech - List 41 - Sentence 4 - Version 1_0.wav,41,4,we now have a new base for shipping,now,have,new,base,shipping,source_majority_count=80
+S075,75,ARU_Fs=65536Hz_Standard speech - List 43 - Sentence 1 - Version 1_0.wav,43,1,seed is needed to plant the spring corn,seed,needed,plant,spring,corn,source_majority_count=80
+S076,76,ARU_Fs=65536Hz_Standard speech - List 45 - Sentence 4 - Version 1_0.wav,45,4,breakfast buns are fine with a hot drink,breakfast,buns,fine,hot,drink,source_majority_count=80
+S077,77,ARU_Fs=65536Hz_Standard speech - List 45 - Sentence 10 - Version 1_0.wav,45,10,throw out the used paper cup and plate,throw,used,paper,cup,plate,source_majority_count=80
+S078,78,ARU_Fs=65536Hz_Standard speech - List 46 - Sentence 9 - Version 1_0.wav,46,9,to have is better than to wait and hope,have,better,than,wait,hope,source_majority_count=80
+S079,79,ARU_Fs=65536Hz_Standard speech - List 47 - Sentence 1 - Version 1_0.wav,47,1,the music played on while they talked,music,played,while,they,talked,source_majority_count=80
+S080,80,ARU_Fs=65536Hz_Standard speech - List 47 - Sentence 6 - Version 1_0.wav,47,6,the screen before the fire kept in the sparks,screen,before,fire,kept,sparks,source_majority_count=80

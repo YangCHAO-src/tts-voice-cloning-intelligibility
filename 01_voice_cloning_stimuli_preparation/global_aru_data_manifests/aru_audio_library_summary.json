@@ -1,0 +1,21 @@
+{
+  "description": "Corpus-level ARU audio-library and shared split summary.",
+  "audio_library_root": "<PROJECT_ROOT>/data/ARU_22kHz_by_speaker",
+  "audio_library_manifest": "aru_audio_library_manifest.csv",
+  "total_rows": 7200,
+  "speaker_count": 10,
+  "counts_by_split": {
+    "reference": 400,
+    "test": 800,
+    "train": 5400,
+    "val": 600
+  },
+  "per_speaker_expected_counts": {
+    "total": 720,
+    "train": 540,
+    "val": 60,
+    "reference": 40,
+    "test": 80
+  },
+  "path_note": "relative_audio_path is relative to audio_library_root. original_file_name is the corresponding file in the official ARU source corpus."
+}

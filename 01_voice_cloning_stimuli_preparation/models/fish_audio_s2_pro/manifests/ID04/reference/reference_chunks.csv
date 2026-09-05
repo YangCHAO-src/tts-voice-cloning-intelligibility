@@ -1,0 +1,2 @@
+reference_id,sentence_ids,reference_wav,reference_lab,reference_text
+refA,L50S03 L50S04 L50S07 L51S01,<PROJECT_ROOT>/Fish_Audio_S2_Pro/zero_shot/reference_audio/ID04_refA_fish_s2.wav,<PROJECT_ROOT>/Fish_Audio_S2_Pro/zero_shot/reference_audio/ID04_refA_fish_s2.lab,"their eyelids droop for want of sleep. a sip of tea revives his tired friend. a force equal to that would move the earth. shake the dust from your shoes, stranger."

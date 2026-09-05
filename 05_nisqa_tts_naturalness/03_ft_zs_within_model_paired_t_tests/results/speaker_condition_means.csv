@@ -1,0 +1,101 @@
+condition_id,condition_label,model,version_group,speaker,n_utterances,mean_predicted_mos
+human_original,Natural-speech reference,Human,reference,ID01,80,4.357416054606
+human_original,Natural-speech reference,Human,reference,ID03,80,3.585136434436
+human_original,Natural-speech reference,Human,reference,ID04,80,4.274371966720
+human_original,Natural-speech reference,Human,reference,ID06,80,3.811263659596
+human_original,Natural-speech reference,Human,reference,ID07,80,4.070848479867
+human_original,Natural-speech reference,Human,reference,ID08,80,4.451248347759
+human_original,Natural-speech reference,Human,reference,ID09,80,3.265804848075
+human_original,Natural-speech reference,Human,reference,ID10,80,4.104612261057
+human_original,Natural-speech reference,Human,reference,ID11,80,4.435015195608
+human_original,Natural-speech reference,Human,reference,ID12,80,4.396574568748
+xtts_v2_zeroshot,XTTS-v2 zero-shot,XTTS-v2,zero-shot,ID01,80,3.730104976892
+xtts_v2_zeroshot,XTTS-v2 zero-shot,XTTS-v2,zero-shot,ID03,80,3.474604505300
+xtts_v2_zeroshot,XTTS-v2 zero-shot,XTTS-v2,zero-shot,ID04,80,3.548695001006
+xtts_v2_zeroshot,XTTS-v2 zero-shot,XTTS-v2,zero-shot,ID06,80,3.635734689236
+xtts_v2_zeroshot,XTTS-v2 zero-shot,XTTS-v2,zero-shot,ID07,80,3.807890799642
+xtts_v2_zeroshot,XTTS-v2 zero-shot,XTTS-v2,zero-shot,ID08,80,3.764489236474
+xtts_v2_zeroshot,XTTS-v2 zero-shot,XTTS-v2,zero-shot,ID09,80,3.459291231632
+xtts_v2_zeroshot,XTTS-v2 zero-shot,XTTS-v2,zero-shot,ID10,80,3.832035106421
+xtts_v2_zeroshot,XTTS-v2 zero-shot,XTTS-v2,zero-shot,ID11,80,3.689123022556
+xtts_v2_zeroshot,XTTS-v2 zero-shot,XTTS-v2,zero-shot,ID12,80,3.442658355832
+xtts_v2_finetune,XTTS-v2 fine-tuned,XTTS-v2,fine-tuned,ID01,80,4.160803055763
+xtts_v2_finetune,XTTS-v2 fine-tuned,XTTS-v2,fine-tuned,ID03,80,3.937659206986
+xtts_v2_finetune,XTTS-v2 fine-tuned,XTTS-v2,fine-tuned,ID04,80,3.948543515801
+xtts_v2_finetune,XTTS-v2 fine-tuned,XTTS-v2,fine-tuned,ID06,80,4.153602004051
+xtts_v2_finetune,XTTS-v2 fine-tuned,XTTS-v2,fine-tuned,ID07,80,4.216458824277
+xtts_v2_finetune,XTTS-v2 fine-tuned,XTTS-v2,fine-tuned,ID08,80,4.195922869444
+xtts_v2_finetune,XTTS-v2 fine-tuned,XTTS-v2,fine-tuned,ID09,80,3.626922437549
+xtts_v2_finetune,XTTS-v2 fine-tuned,XTTS-v2,fine-tuned,ID10,80,4.319217121601
+xtts_v2_finetune,XTTS-v2 fine-tuned,XTTS-v2,fine-tuned,ID11,80,3.874757581949
+xtts_v2_finetune,XTTS-v2 fine-tuned,XTTS-v2,fine-tuned,ID12,80,3.921375688911
+f5_tts_zeroshot,F5-TTS zero-shot,F5-TTS,zero-shot,ID01,80,4.280604931712
+f5_tts_zeroshot,F5-TTS zero-shot,F5-TTS,zero-shot,ID03,80,3.640198388696
+f5_tts_zeroshot,F5-TTS zero-shot,F5-TTS,zero-shot,ID04,80,4.320790451765
+f5_tts_zeroshot,F5-TTS zero-shot,F5-TTS,zero-shot,ID06,80,3.871676498651
+f5_tts_zeroshot,F5-TTS zero-shot,F5-TTS,zero-shot,ID07,80,4.271892061830
+f5_tts_zeroshot,F5-TTS zero-shot,F5-TTS,zero-shot,ID08,80,4.394755148888
+f5_tts_zeroshot,F5-TTS zero-shot,F5-TTS,zero-shot,ID09,80,3.664387539029
+f5_tts_zeroshot,F5-TTS zero-shot,F5-TTS,zero-shot,ID10,80,4.053989627957
+f5_tts_zeroshot,F5-TTS zero-shot,F5-TTS,zero-shot,ID11,80,4.257729113102
+f5_tts_zeroshot,F5-TTS zero-shot,F5-TTS,zero-shot,ID12,80,3.939869919419
+f5_tts_finetune,F5-TTS fine-tuned,F5-TTS,fine-tuned,ID01,80,4.247167524695
+f5_tts_finetune,F5-TTS fine-tuned,F5-TTS,fine-tuned,ID03,80,3.643295904994
+f5_tts_finetune,F5-TTS fine-tuned,F5-TTS,fine-tuned,ID04,80,4.297307950258
+f5_tts_finetune,F5-TTS fine-tuned,F5-TTS,fine-tuned,ID06,80,3.863552597165
+f5_tts_finetune,F5-TTS fine-tuned,F5-TTS,fine-tuned,ID07,80,4.286679440737
+f5_tts_finetune,F5-TTS fine-tuned,F5-TTS,fine-tuned,ID08,80,4.400923648477
+f5_tts_finetune,F5-TTS fine-tuned,F5-TTS,fine-tuned,ID09,80,3.657407885790
+f5_tts_finetune,F5-TTS fine-tuned,F5-TTS,fine-tuned,ID10,80,4.059628319740
+f5_tts_finetune,F5-TTS fine-tuned,F5-TTS,fine-tuned,ID11,80,4.251995807886
+f5_tts_finetune,F5-TTS fine-tuned,F5-TTS,fine-tuned,ID12,80,3.922964388132
+fish_audio_zeroshot,Fish Audio zero-shot,Fish Audio,zero-shot,ID01,80,4.107949131727
+fish_audio_zeroshot,Fish Audio zero-shot,Fish Audio,zero-shot,ID03,80,3.555725672841
+fish_audio_zeroshot,Fish Audio zero-shot,Fish Audio,zero-shot,ID04,80,4.184767481685
+fish_audio_zeroshot,Fish Audio zero-shot,Fish Audio,zero-shot,ID06,80,3.798961383104
+fish_audio_zeroshot,Fish Audio zero-shot,Fish Audio,zero-shot,ID07,80,4.241621628404
+fish_audio_zeroshot,Fish Audio zero-shot,Fish Audio,zero-shot,ID08,80,4.429060143232
+fish_audio_zeroshot,Fish Audio zero-shot,Fish Audio,zero-shot,ID09,80,3.248779441416
+fish_audio_zeroshot,Fish Audio zero-shot,Fish Audio,zero-shot,ID10,80,4.025449189544
+fish_audio_zeroshot,Fish Audio zero-shot,Fish Audio,zero-shot,ID11,80,4.420151638985
+fish_audio_zeroshot,Fish Audio zero-shot,Fish Audio,zero-shot,ID12,80,3.861339294910
+fish_audio_finetune,Fish Audio fine-tuned,Fish Audio,fine-tuned,ID01,80,4.187098047137
+fish_audio_finetune,Fish Audio fine-tuned,Fish Audio,fine-tuned,ID03,80,3.614133954048
+fish_audio_finetune,Fish Audio fine-tuned,Fish Audio,fine-tuned,ID04,80,4.205272868276
+fish_audio_finetune,Fish Audio fine-tuned,Fish Audio,fine-tuned,ID06,80,3.895084682107
+fish_audio_finetune,Fish Audio fine-tuned,Fish Audio,fine-tuned,ID07,80,4.341651111841
+fish_audio_finetune,Fish Audio fine-tuned,Fish Audio,fine-tuned,ID08,80,4.417657768726
+fish_audio_finetune,Fish Audio fine-tuned,Fish Audio,fine-tuned,ID09,80,3.262001949549
+fish_audio_finetune,Fish Audio fine-tuned,Fish Audio,fine-tuned,ID10,80,4.065816652775
+fish_audio_finetune,Fish Audio fine-tuned,Fish Audio,fine-tuned,ID11,80,4.504074472189
+fish_audio_finetune,Fish Audio fine-tuned,Fish Audio,fine-tuned,ID12,80,3.985916110873
+cosyvoice3_zeroshot,CosyVoice3 zero-shot,CosyVoice3,zero-shot,ID01,80,4.087589389086
+cosyvoice3_zeroshot,CosyVoice3 zero-shot,CosyVoice3,zero-shot,ID03,80,3.860771502554
+cosyvoice3_zeroshot,CosyVoice3 zero-shot,CosyVoice3,zero-shot,ID04,80,4.539692544937
+cosyvoice3_zeroshot,CosyVoice3 zero-shot,CosyVoice3,zero-shot,ID06,80,4.274964123964
+cosyvoice3_zeroshot,CosyVoice3 zero-shot,CosyVoice3,zero-shot,ID07,80,4.148312205076
+cosyvoice3_zeroshot,CosyVoice3 zero-shot,CosyVoice3,zero-shot,ID08,80,4.421363857388
+cosyvoice3_zeroshot,CosyVoice3 zero-shot,CosyVoice3,zero-shot,ID09,80,3.765650761128
+cosyvoice3_zeroshot,CosyVoice3 zero-shot,CosyVoice3,zero-shot,ID10,80,4.100484415889
+cosyvoice3_zeroshot,CosyVoice3 zero-shot,CosyVoice3,zero-shot,ID11,80,4.393179881573
+cosyvoice3_zeroshot,CosyVoice3 zero-shot,CosyVoice3,zero-shot,ID12,80,4.014790743589
+cosyvoice3_finetune,CosyVoice3 fine-tuned,CosyVoice3,fine-tuned,ID01,80,4.205813643336
+cosyvoice3_finetune,CosyVoice3 fine-tuned,CosyVoice3,fine-tuned,ID03,80,3.964196106791
+cosyvoice3_finetune,CosyVoice3 fine-tuned,CosyVoice3,fine-tuned,ID04,80,4.620315572619
+cosyvoice3_finetune,CosyVoice3 fine-tuned,CosyVoice3,fine-tuned,ID06,80,4.387636601925
+cosyvoice3_finetune,CosyVoice3 fine-tuned,CosyVoice3,fine-tuned,ID07,80,4.231732651591
+cosyvoice3_finetune,CosyVoice3 fine-tuned,CosyVoice3,fine-tuned,ID08,80,4.544006893039
+cosyvoice3_finetune,CosyVoice3 fine-tuned,CosyVoice3,fine-tuned,ID09,80,3.748801583052
+cosyvoice3_finetune,CosyVoice3 fine-tuned,CosyVoice3,fine-tuned,ID10,80,4.208631518483
+cosyvoice3_finetune,CosyVoice3 fine-tuned,CosyVoice3,fine-tuned,ID11,80,4.497028261423
+cosyvoice3_finetune,CosyVoice3 fine-tuned,CosyVoice3,fine-tuned,ID12,80,4.184726950526
+elevenlabs_clone,ElevenLabs clone,ElevenLabs,clone,ID01,80,3.822866320610
+elevenlabs_clone,ElevenLabs clone,ElevenLabs,clone,ID03,80,3.748355457187
+elevenlabs_clone,ElevenLabs clone,ElevenLabs,clone,ID04,80,4.156920579076
+elevenlabs_clone,ElevenLabs clone,ElevenLabs,clone,ID06,80,3.698681768775
+elevenlabs_clone,ElevenLabs clone,ElevenLabs,clone,ID07,80,4.084105718136
+elevenlabs_clone,ElevenLabs clone,ElevenLabs,clone,ID08,80,3.898752056062
+elevenlabs_clone,ElevenLabs clone,ElevenLabs,clone,ID09,80,3.430951434374
+elevenlabs_clone,ElevenLabs clone,ElevenLabs,clone,ID10,80,4.134123814106
+elevenlabs_clone,ElevenLabs clone,ElevenLabs,clone,ID11,80,4.198887091875
+elevenlabs_clone,ElevenLabs clone,ElevenLabs,clone,ID12,80,3.783608105779

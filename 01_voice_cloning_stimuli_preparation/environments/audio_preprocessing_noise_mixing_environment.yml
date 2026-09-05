@@ -1,0 +1,13 @@
+# Direct-dependency template for shared audio preprocessing and SSN mixing.
+name: tts-audio-preprocessing-noise-mixing
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  - numpy
+  - scipy
+  - matplotlib
+  - pip:
+      - soundfile
+      - soxr

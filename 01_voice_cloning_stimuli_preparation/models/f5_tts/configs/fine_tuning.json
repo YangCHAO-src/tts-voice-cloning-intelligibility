@@ -1,0 +1,58 @@
+{
+  "model": "F5-TTS",
+  "mode": "fine_tuning",
+  "data_preparation_script": "models/f5_tts/scripts/fine_tuning/prepare_f5_finetuning_data.py",
+  "speaker_specific_finetuning_script": "models/f5_tts/scripts/fine_tuning/run_speaker_specific_finetuning.py",
+  "test80_generation_script": "models/f5_tts/scripts/generate_f5_test80_audio.py",
+  "global_aru_manifest": "global_aru_data_manifests/aru_audio_library_manifest.csv",
+  "runtime_root": "<PROJECT_ROOT>/f5_runtime",
+  "dataset_manifest_root": "models/f5_tts/manifests/{speaker}",
+  "test_manifest": "models/f5_tts/manifests/{speaker}/test/test80_manifest.csv",
+  "reference_manifest": "models/f5_tts/manifests/{speaker}/reference/prompt.csv",
+  "base_checkpoint": "SWivid/F5-TTS/F5TTS_v1_Base/model_1250000.safetensors",
+  "reference_condition": "ref2_concat",
+  "reference_utterance_ids": [
+    "L50S03",
+    "L50S04"
+  ],
+  "speaker_run_tags": {
+    "ID01": "R4_C2600_lr1e5_seed666",
+    "ID03": "C2600_lr1e5_seed666_e80",
+    "ID04": "C2600_lr1e5_seed666_e80",
+    "ID06": "C2600_lr1e5_seed666_e80",
+    "ID07": "C2600_lr1e5_seed666_e80",
+    "ID08": "C2600_lr1e5_seed666_e80",
+    "ID09": "C2600_lr1e5_seed666_e80",
+    "ID10": "C2600_lr1e5_seed666_e80",
+    "ID11": "C2600_lr1e5_seed666_e80",
+    "ID12": "C2600_lr1e5_seed666_e80"
+  },
+  "training": {
+    "epochs": 80,
+    "learning_rate": 1e-05,
+    "batch_size_type": "frame",
+    "batch_size_per_gpu": 2600,
+    "max_samples": 64,
+    "gradient_accumulation_steps": 1,
+    "warmup_updates": 50,
+    "save_per_updates": 250,
+    "last_per_updates": 100,
+    "keep_last_n_checkpoints": 4,
+    "train_seed": 666,
+    "validation_seed": 20260525,
+    "validation_repeats": 3,
+    "train_rows_per_speaker": 578,
+    "validation_rows_per_speaker": 60
+  },
+  "generation": {
+    "mode_argument": "finetuned",
+    "vocab_file_pattern": "<RUNTIME_ROOT>/prepared/ARU_{speaker}_{run_tag}_pinyin/vocab.txt",
+    "nfe_step": 32,
+    "cfg_strength": 2.0,
+    "sway_sampling_coef": -1.0,
+    "speed": 1.0,
+    "generation_seed": 666,
+    "remove_silence": true
+  },
+  "checkpoint_selection": "Use each speaker's best_val.pt from the corresponding final run tag; for sharing, use the verified EMA inference-only export if available."
+}

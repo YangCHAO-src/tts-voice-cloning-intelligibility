@@ -1,0 +1,10 @@
+metric,value
+total_keyword_slots,160000
+correct_keyword_slots,114729
+incorrect_keyword_slots,45271
+keyword_correct_rate,0.717056
+exact_correct_matches,112726
+regular_suffix_matches,1409
+joined_adjacent_keyword_matches,594
+exact_prop_among_correct,0.982541
+tolerance_prop_among_correct,0.017459

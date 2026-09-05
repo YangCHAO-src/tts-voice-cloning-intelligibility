@@ -1,0 +1,13 @@
+name: nisqa-tts-naturalness-py310
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - numpy
+  - scipy
+  - pandas
+  - matplotlib
+  - soundfile
+  - pip
+  - pip:
+      - huggingface_hub

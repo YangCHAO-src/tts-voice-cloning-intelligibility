@@ -1,0 +1,32 @@
+# Direct-dependency template for CosyVoice3 zero-shot generation and AR/LLM-LoRA fine-tuning.
+# Also install the upstream Fun-CosyVoice3 checkout with its own requirements.
+name: cosyvoice3-aru
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  - ffmpeg
+  - numpy
+  - scipy
+  - pyyaml
+  - pytorch
+  - torchaudio
+  - pytorch-cuda=12.4
+  - pip:
+      - deepspeed
+      - hyperpyyaml
+      - transformers
+      - peft
+      - safetensors
+      - huggingface_hub
+      - soundfile
+      - soxr
+      - tqdm
+      - tensorboard
+
+# The exported CosyVoice3 scripts import `cosyvoice.*` from an upstream
+# Fun-CosyVoice3 checkout. Install that checkout in editable mode or add it to
+# PYTHONPATH after installing its official requirements.

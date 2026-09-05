@@ -1,0 +1,12 @@
+name: stoi-intelligibility-py310
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - numpy
+  - scipy
+  - matplotlib
+  - pip
+  - pip:
+      - pystoi
+      - huggingface_hub

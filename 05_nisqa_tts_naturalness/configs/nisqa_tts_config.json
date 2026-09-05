@@ -1,0 +1,52 @@
+{
+  "stage": "05_nisqa_tts_naturalness",
+  "metric": {
+    "name": "NISQA-TTS predicted naturalness",
+    "checkpoint": "nisqa_tts.tar",
+    "output_score": "predicted MOS",
+    "score_range": [
+      1,
+      5
+    ]
+  },
+  "stimuli": {
+    "huggingface_dataset": "yang-chao/tts-intelligibility-stimuli",
+    "clean_manifest": "manifests/clean_stimuli_manifest.csv",
+    "n_conditions": 10,
+    "n_speakers": 10,
+    "n_sentences_per_speaker": 80,
+    "n_clean_stimuli": 8000
+  },
+  "nisqa_runtime": {
+    "mode": "predict_csv",
+    "batch_size": 32,
+    "num_workers": 0
+  },
+  "quality_control": {
+    "included_conditions": [
+      "xtts_v2_zeroshot",
+      "xtts_v2_finetune",
+      "f5_tts_zeroshot",
+      "f5_tts_finetune",
+      "fish_audio_zeroshot",
+      "fish_audio_finetune",
+      "cosyvoice3_zeroshot",
+      "cosyvoice3_finetune"
+    ],
+    "selection_rule": "lowest 20 percent of predicted MOS values within each open-source cloned condition",
+    "outcome": "no major synthesis failures identified"
+  },
+  "statistics": {
+    "analysis_unit": "speaker-level mean across 80 utterances",
+    "test": "paired-samples t-test, fine-tuned minus zero-shot",
+    "multiple_comparison_correction": "Holm correction across four open-source systems"
+  },
+  "retained_outputs": {
+    "sentence_level_scores": "03_ft_zs_within_model_paired_t_tests/analysis_inputs/nisqa_tts_file_scores.csv",
+    "quality_control_sample": "02_quality_control/low_nisqa_quality_check_items.csv",
+    "speaker_means": "03_ft_zs_within_model_paired_t_tests/results/speaker_condition_means.csv",
+    "results_table": "03_ft_zs_within_model_paired_t_tests/results/naturalness_results_table.csv",
+    "paired_tests": "03_ft_zs_within_model_paired_t_tests/results/finetuned_vs_zeroshot_paired_ttests_holm.csv",
+    "figure": "03_ft_zs_within_model_paired_t_tests/figures/nisqa_tts_predicted_naturalness_by_condition.png"
+  }
+}

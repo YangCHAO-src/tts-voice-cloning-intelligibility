@@ -1,0 +1,4 @@
+Effect,Chi-square,df,p
+Speech condition,984.43,9,<.001
+SNR,33460.97,3,<.001
+Speech condition x SNR,362.56,27,<.001

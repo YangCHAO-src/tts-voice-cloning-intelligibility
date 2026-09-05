@@ -1,0 +1,25 @@
+# Direct-dependency template for F5-TTS zero-shot generation, fine-tuning, and test80 generation.
+# The `f5-tts` package installs the larger F5-TTS runtime stack.
+name: f5-tts-aru
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  - ffmpeg
+  - numpy
+  - scipy
+  - pandas
+  - matplotlib
+  - pytorch
+  - torchaudio
+  - pytorch-cuda=12.4
+  - pip:
+      - f5-tts
+      - huggingface_hub
+      - safetensors
+      - soundfile
+      - tensorboard
+      - tqdm

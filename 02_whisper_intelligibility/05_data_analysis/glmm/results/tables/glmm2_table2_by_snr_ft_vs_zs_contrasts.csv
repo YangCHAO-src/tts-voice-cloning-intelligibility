@@ -1,0 +1,17 @@
+Model,SNR,Zero-shot EMM (prob.),Fine-tuning EMM (prob.),FT - ZS,Holm p,Result
+CosyVoice3,-6 dB,0.439,0.394,-4.6 pp,<.001,fine-tuning lower
+F5-TTS,-6 dB,0.326,0.314,-1.2 pp,.302,n.s.
+Fish Audio,-6 dB,0.245,0.233,-1.2 pp,.230,n.s.
+XTTS-v2,-6 dB,0.284,0.367,+8.3 pp,<.001,fine-tuning higher
+CosyVoice3,-3 dB,0.816,0.775,-4.1 pp,<.001,fine-tuning lower
+F5-TTS,-3 dB,0.716,0.718,+0.2 pp,.853,n.s.
+Fish Audio,-3 dB,0.701,0.668,-3.3 pp,.003,fine-tuning lower
+XTTS-v2,-3 dB,0.736,0.751,+1.5 pp,.153,n.s.
+CosyVoice3,0 dB,0.942,0.930,-1.1 pp,.019,fine-tuning lower
+F5-TTS,0 dB,0.917,0.925,+0.8 pp,.143,n.s.
+Fish Audio,0 dB,0.924,0.914,-1.1 pp,.053,n.s.
+XTTS-v2,0 dB,0.916,0.921,+0.5 pp,.335,n.s.
+CosyVoice3,+3 dB,0.973,0.969,-0.4 pp,.208,n.s.
+F5-TTS,+3 dB,0.968,0.971,+0.2 pp,.452,n.s.
+Fish Audio,+3 dB,0.976,0.971,-0.5 pp,.096,n.s.
+XTTS-v2,+3 dB,0.969,0.968,-0.1 pp,.832,n.s.

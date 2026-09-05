@@ -1,0 +1,27 @@
+{
+  "model": "Fish Audio S2-Pro",
+  "mode": "zero_shot",
+  "test80_generation_script": "models/fish_audio_s2_pro/scripts/generate_fish_test80_audio.py",
+  "run_label": "zeroshot",
+  "runtime_root": "<PROJECT_ROOT>/Fish_Audio_S2_Pro",
+  "test_manifest": "models/fish_audio_s2_pro/manifests/{speaker}/test/test80_manifest.csv",
+  "reference_manifest": "models/fish_audio_s2_pro/manifests/{speaker}/reference/reference_chunks.csv",
+  "base_model_note": "Provide a local Fish Audio S2-Pro pretrained model directory, including codec.pth.",
+  "reference_condition": "A",
+  "reference_utterance_ids": [
+    "L50S03",
+    "L50S04",
+    "L50S07",
+    "L51S01"
+  ],
+  "generation": {
+    "mode_argument": "zeroshot",
+    "chunk_length": 300,
+    "max_new_tokens": 1024,
+    "top_p": 0.8,
+    "temperature": 0.8,
+    "repetition_penalty": 1.1,
+    "latency": "normal",
+    "generation_seed": 42
+  }
+}

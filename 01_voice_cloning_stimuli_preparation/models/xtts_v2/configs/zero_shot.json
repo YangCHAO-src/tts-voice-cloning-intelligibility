@@ -1,0 +1,23 @@
+{
+  "model": "XTTS-v2",
+  "mode": "zero_shot",
+  "test80_generation_script": "models/xtts_v2/scripts/generate_xtts_test80_audio.py",
+  "run_tag": "zeroshot_ref10_gcl15_20260601",
+  "test_manifest": "models/xtts_v2/manifests/{speaker}/test/test80_manifest.csv",
+  "reference_manifest": "models/xtts_v2/manifests/{speaker}/reference/reference_manifest.csv",
+  "runtime_reference_audio_root": "<PROJECT_ROOT>/xtts_runtime/reference_wavs",
+  "generation": {
+    "mode_argument": "zeroshot",
+    "reference_count": 10,
+    "gpt_cond_len": 15,
+    "gpt_cond_chunk_len": 5,
+    "max_ref_length": 5,
+    "temperature": 0.7,
+    "top_p": 0.85,
+    "top_k": 50,
+    "repetition_penalty": 2.0,
+    "length_penalty": 1.0,
+    "generation_seed": 20260601,
+    "sample_rate_hz": 24000
+  }
+}

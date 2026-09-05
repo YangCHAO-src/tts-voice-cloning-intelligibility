@@ -1,0 +1,24 @@
+{
+  "model": "F5-TTS",
+  "mode": "zero_shot",
+  "test80_generation_script": "models/f5_tts/scripts/generate_f5_test80_audio.py",
+  "run_tag": "zeroshot_seed666",
+  "test_manifest": "models/f5_tts/manifests/{speaker}/test/test80_manifest.csv",
+  "reference_manifest": "models/f5_tts/manifests/{speaker}/reference/prompt.csv",
+  "runtime_root": "<PROJECT_ROOT>/f5_runtime",
+  "base_checkpoint": "SWivid/F5-TTS/F5TTS_v1_Base/model_1250000.safetensors",
+  "reference_condition": "ref2_concat",
+  "reference_utterance_ids": [
+    "L50S03",
+    "L50S04"
+  ],
+  "generation": {
+    "mode_argument": "zeroshot",
+    "nfe_step": 32,
+    "cfg_strength": 2.0,
+    "sway_sampling_coef": -1.0,
+    "speed": 1.0,
+    "generation_seed": 666,
+    "remove_silence": true
+  }
+}

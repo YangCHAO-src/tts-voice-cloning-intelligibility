@@ -1,0 +1,29 @@
+{
+  "description": "Shared ARU split used before model-specific reference reuse.",
+  "audio_library_manifest": "aru_audio_library_manifest.csv",
+  "audio_library_root": "<PROJECT_ROOT>/data/ARU_22kHz_by_speaker",
+  "speakers": [
+    "ID01",
+    "ID03",
+    "ID04",
+    "ID06",
+    "ID07",
+    "ID08",
+    "ID09",
+    "ID10",
+    "ID11",
+    "ID12"
+  ],
+  "validation_split_seed": 20260523,
+  "validation_sentence_count": 60,
+  "validation_sentence_ids_shared_across_speakers": true,
+  "per_speaker_split_counts": {
+    "train": 540,
+    "val": 60,
+    "reference": 40,
+    "test": 80
+  },
+  "test_sentence_file": "selected_test_sentences.csv",
+  "reference_pool_file": "reference_audio_40.csv",
+  "note": "The 7200-row audio manifest is the authoritative split manifest. The same sentence-level split is repeated for each speaker."
+}

@@ -1,0 +1,10 @@
+metric,value
+input_file,/Users/chaoyang/Library/CloudStorage/OneDrive-UniversityCollegeLondon/TTS/tts-voice-cloning-intelligibility/02_whisper_intelligibility/data_analysis/analysis_inputs/whisper_large_v3_keyword_intelligibility_scored.csv
+n_rows_raw,32000
+n_rows_status_ok,32000
+n_conditions,10
+n_models,6
+n_versions,4
+n_speakers,10
+n_sentences,80
+snr_levels,"-6, -3, 0, 3"

@@ -1,0 +1,35 @@
+# Direct-dependency template for Fish Audio S2-Pro zero-shot generation and Fast-AR LoRA fine-tuning.
+# Also install the upstream Fish-Speech/Fish Audio checkout with its own requirements.
+name: fish-audio-s2-pro-aru
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  - ffmpeg
+  - numpy
+  - scipy
+  - pyyaml
+  - pytorch
+  - torchaudio
+  - pytorch-cuda=12.4
+  - pip:
+      - hydra-core
+      - omegaconf
+      - lightning
+      - loralib
+      - ormsgpack
+      - requests
+      - safetensors
+      - huggingface_hub
+      - matplotlib
+      - soundfile
+      - soxr
+      - tqdm
+      - tensorboard
+
+# The exported Fish scripts import `fish_speech.*` from an upstream
+# Fish-Speech/Fish Audio checkout. Install that checkout in editable mode or add
+# it to PYTHONPATH after installing its official requirements.

@@ -1,0 +1,101 @@
+condition_id,model,version,speaker,n_utterances,total_keywords,correct_keywords,kcr
+cosyvoice3_finetune,CosyVoice3,fine-tuning,ID01,320,1600,1348,0.8425
+cosyvoice3_finetune,CosyVoice3,fine-tuning,ID03,320,1600,1394,0.87125
+cosyvoice3_finetune,CosyVoice3,fine-tuning,ID04,320,1600,1328,0.83
+cosyvoice3_finetune,CosyVoice3,fine-tuning,ID06,320,1600,1158,0.72375
+cosyvoice3_finetune,CosyVoice3,fine-tuning,ID07,320,1600,1182,0.73875
+cosyvoice3_finetune,CosyVoice3,fine-tuning,ID08,320,1600,1207,0.754375
+cosyvoice3_finetune,CosyVoice3,fine-tuning,ID09,320,1600,978,0.61125
+cosyvoice3_finetune,CosyVoice3,fine-tuning,ID10,320,1600,847,0.529375
+cosyvoice3_finetune,CosyVoice3,fine-tuning,ID11,320,1600,1329,0.830625
+cosyvoice3_finetune,CosyVoice3,fine-tuning,ID12,320,1600,1216,0.76
+cosyvoice3_zeroshot,CosyVoice3,zero-shot,ID01,320,1600,1413,0.883125
+cosyvoice3_zeroshot,CosyVoice3,zero-shot,ID03,320,1600,1379,0.861875
+cosyvoice3_zeroshot,CosyVoice3,zero-shot,ID04,320,1600,1302,0.81375
+cosyvoice3_zeroshot,CosyVoice3,zero-shot,ID06,320,1600,1207,0.754375
+cosyvoice3_zeroshot,CosyVoice3,zero-shot,ID07,320,1600,1209,0.755625
+cosyvoice3_zeroshot,CosyVoice3,zero-shot,ID08,320,1600,1269,0.793125
+cosyvoice3_zeroshot,CosyVoice3,zero-shot,ID09,320,1600,1061,0.663125
+cosyvoice3_zeroshot,CosyVoice3,zero-shot,ID10,320,1600,910,0.56875
+cosyvoice3_zeroshot,CosyVoice3,zero-shot,ID11,320,1600,1365,0.853125
+cosyvoice3_zeroshot,CosyVoice3,zero-shot,ID12,320,1600,1260,0.7875
+elevenlabs_clone,ElevenLabs,clone,ID01,320,1600,1221,0.763125
+elevenlabs_clone,ElevenLabs,clone,ID03,320,1600,1104,0.69
+elevenlabs_clone,ElevenLabs,clone,ID04,320,1600,1259,0.786875
+elevenlabs_clone,ElevenLabs,clone,ID06,320,1600,1040,0.65
+elevenlabs_clone,ElevenLabs,clone,ID07,320,1600,1259,0.786875
+elevenlabs_clone,ElevenLabs,clone,ID08,320,1600,1152,0.72
+elevenlabs_clone,ElevenLabs,clone,ID09,320,1600,915,0.571875
+elevenlabs_clone,ElevenLabs,clone,ID10,320,1600,966,0.60375
+elevenlabs_clone,ElevenLabs,clone,ID11,320,1600,1169,0.730625
+elevenlabs_clone,ElevenLabs,clone,ID12,320,1600,1099,0.686875
+f5_tts_finetune,F5-TTS,fine-tuning,ID01,320,1600,1315,0.821875
+f5_tts_finetune,F5-TTS,fine-tuning,ID03,320,1600,1138,0.71125
+f5_tts_finetune,F5-TTS,fine-tuning,ID04,320,1600,1201,0.750625
+f5_tts_finetune,F5-TTS,fine-tuning,ID06,320,1600,1014,0.63375
+f5_tts_finetune,F5-TTS,fine-tuning,ID07,320,1600,1248,0.78
+f5_tts_finetune,F5-TTS,fine-tuning,ID08,320,1600,1182,0.73875
+f5_tts_finetune,F5-TTS,fine-tuning,ID09,320,1600,790,0.49375
+f5_tts_finetune,F5-TTS,fine-tuning,ID10,320,1600,1133,0.708125
+f5_tts_finetune,F5-TTS,fine-tuning,ID11,320,1600,1322,0.82625
+f5_tts_finetune,F5-TTS,fine-tuning,ID12,320,1600,1151,0.719375
+f5_tts_zeroshot,F5-TTS,zero-shot,ID01,320,1600,1327,0.829375
+f5_tts_zeroshot,F5-TTS,zero-shot,ID03,320,1600,1129,0.705625
+f5_tts_zeroshot,F5-TTS,zero-shot,ID04,320,1600,1165,0.728125
+f5_tts_zeroshot,F5-TTS,zero-shot,ID06,320,1600,989,0.618125
+f5_tts_zeroshot,F5-TTS,zero-shot,ID07,320,1600,1259,0.786875
+f5_tts_zeroshot,F5-TTS,zero-shot,ID08,320,1600,1196,0.7475
+f5_tts_zeroshot,F5-TTS,zero-shot,ID09,320,1600,755,0.471875
+f5_tts_zeroshot,F5-TTS,zero-shot,ID10,320,1600,1150,0.71875
+f5_tts_zeroshot,F5-TTS,zero-shot,ID11,320,1600,1333,0.833125
+f5_tts_zeroshot,F5-TTS,zero-shot,ID12,320,1600,1171,0.731875
+fish_audio_finetune,Fish Audio,fine-tuning,ID01,320,1600,1314,0.82125
+fish_audio_finetune,Fish Audio,fine-tuning,ID03,320,1600,1209,0.755625
+fish_audio_finetune,Fish Audio,fine-tuning,ID04,320,1600,1097,0.685625
+fish_audio_finetune,Fish Audio,fine-tuning,ID06,320,1600,1009,0.630625
+fish_audio_finetune,Fish Audio,fine-tuning,ID07,320,1600,1195,0.746875
+fish_audio_finetune,Fish Audio,fine-tuning,ID08,320,1600,1161,0.725625
+fish_audio_finetune,Fish Audio,fine-tuning,ID09,320,1600,864,0.54
+fish_audio_finetune,Fish Audio,fine-tuning,ID10,320,1600,953,0.595625
+fish_audio_finetune,Fish Audio,fine-tuning,ID11,320,1600,1185,0.740625
+fish_audio_finetune,Fish Audio,fine-tuning,ID12,320,1600,996,0.6225
+fish_audio_zeroshot,Fish Audio,zero-shot,ID01,320,1600,1323,0.826875
+fish_audio_zeroshot,Fish Audio,zero-shot,ID03,320,1600,1222,0.76375
+fish_audio_zeroshot,Fish Audio,zero-shot,ID04,320,1600,1101,0.688125
+fish_audio_zeroshot,Fish Audio,zero-shot,ID06,320,1600,1026,0.64125
+fish_audio_zeroshot,Fish Audio,zero-shot,ID07,320,1600,1204,0.7525
+fish_audio_zeroshot,Fish Audio,zero-shot,ID08,320,1600,1197,0.748125
+fish_audio_zeroshot,Fish Audio,zero-shot,ID09,320,1600,976,0.61
+fish_audio_zeroshot,Fish Audio,zero-shot,ID10,320,1600,957,0.598125
+fish_audio_zeroshot,Fish Audio,zero-shot,ID11,320,1600,1191,0.744375
+fish_audio_zeroshot,Fish Audio,zero-shot,ID12,320,1600,1025,0.640625
+human_original,Human,original,ID01,320,1600,1356,0.8475
+human_original,Human,original,ID03,320,1600,1199,0.749375
+human_original,Human,original,ID04,320,1600,1304,0.815
+human_original,Human,original,ID06,320,1600,973,0.608125
+human_original,Human,original,ID07,320,1600,1040,0.65
+human_original,Human,original,ID08,320,1600,1108,0.6925
+human_original,Human,original,ID09,320,1600,647,0.404375
+human_original,Human,original,ID10,320,1600,752,0.47
+human_original,Human,original,ID11,320,1600,1317,0.823125
+human_original,Human,original,ID12,320,1600,1156,0.7225
+xtts_v2_finetune,XTTS-v2,fine-tuning,ID01,320,1600,1385,0.865625
+xtts_v2_finetune,XTTS-v2,fine-tuning,ID03,320,1600,1302,0.81375
+xtts_v2_finetune,XTTS-v2,fine-tuning,ID04,320,1600,1311,0.819375
+xtts_v2_finetune,XTTS-v2,fine-tuning,ID06,320,1600,1001,0.625625
+xtts_v2_finetune,XTTS-v2,fine-tuning,ID07,320,1600,1304,0.815
+xtts_v2_finetune,XTTS-v2,fine-tuning,ID08,320,1600,1170,0.73125
+xtts_v2_finetune,XTTS-v2,fine-tuning,ID09,320,1600,871,0.544375
+xtts_v2_finetune,XTTS-v2,fine-tuning,ID10,320,1600,900,0.5625
+xtts_v2_finetune,XTTS-v2,fine-tuning,ID11,320,1600,1308,0.8175
+xtts_v2_finetune,XTTS-v2,fine-tuning,ID12,320,1600,1208,0.755
+xtts_v2_zeroshot,XTTS-v2,zero-shot,ID01,320,1600,1132,0.7075
+xtts_v2_zeroshot,XTTS-v2,zero-shot,ID03,320,1600,1144,0.715
+xtts_v2_zeroshot,XTTS-v2,zero-shot,ID04,320,1600,1240,0.775
+xtts_v2_zeroshot,XTTS-v2,zero-shot,ID06,320,1600,1055,0.659375
+xtts_v2_zeroshot,XTTS-v2,zero-shot,ID07,320,1600,1183,0.739375
+xtts_v2_zeroshot,XTTS-v2,zero-shot,ID08,320,1600,1256,0.785
+xtts_v2_zeroshot,XTTS-v2,zero-shot,ID09,320,1600,960,0.6
+xtts_v2_zeroshot,XTTS-v2,zero-shot,ID10,320,1600,1080,0.675
+xtts_v2_zeroshot,XTTS-v2,zero-shot,ID11,320,1600,1182,0.73875
+xtts_v2_zeroshot,XTTS-v2,zero-shot,ID12,320,1600,1166,0.72875

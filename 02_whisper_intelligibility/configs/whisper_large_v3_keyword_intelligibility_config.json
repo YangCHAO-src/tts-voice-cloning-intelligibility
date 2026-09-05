@@ -1,0 +1,42 @@
+{
+  "whisper_model": "large-v3",
+  "implementation": "openai-whisper",
+  "validated_package_version": "openai-whisper-20250625",
+  "language": "en",
+  "task": "transcribe",
+  "temperature": 0.0,
+  "beam_size": 5,
+  "condition_on_previous_text": false,
+  "no_speech_threshold": null,
+  "vad": "not used",
+  "device_used_for_final_run": "cuda",
+  "fp16_used_for_final_run": true,
+  "snr_db": [
+    -6,
+    -3,
+    0,
+    3
+  ],
+  "n_conditions": 10,
+  "n_speakers": 10,
+  "n_sentences_per_speaker": 80,
+  "n_noisy_stimuli": 32000,
+  "scoring": {
+    "unit": "sentence",
+    "keywords_per_sentence": 5,
+    "metric": "keyword_correct_rate",
+    "normalization": "lowercase, remove apostrophes, split hyphen/underscore/slash, remove non-alphanumeric punctuation, normalize whitespace",
+    "accepted_matches": [
+      "exact",
+      "regular_suffix",
+      "joined_adjacent_keywords"
+    ],
+    "rejected_matches": [
+      "lexical_substitutions",
+      "synonyms",
+      "homophones",
+      "partial_substring_matches"
+    ],
+    "substring_matches": "not allowed"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "model": "CosyVoice3",
+  "mode": "fine_tuning",
+  "data_preparation_script": "models/cosyvoice3/scripts/fine_tuning/prepare_cosyvoice3_finetuning_data.py",
+  "speaker_specific_finetuning_script": "models/cosyvoice3/scripts/fine_tuning/run_speaker_specific_lora_finetuning.py",
+  "test80_generation_script": "models/cosyvoice3/scripts/generate_cosyvoice3_test80_audio.py",
+  "global_aru_manifest": "global_aru_data_manifests/aru_audio_library_manifest.csv",
+  "runtime_root": "<PROJECT_ROOT>/Fun-CosyVoice3",
+  "dataset_manifest_root": "models/cosyvoice3/manifests/{speaker}",
+  "train_manifest": "models/cosyvoice3/manifests/{speaker}/train",
+  "val_manifest": "models/cosyvoice3/manifests/{speaker}/val",
+  "reference_manifest": "models/cosyvoice3/manifests/{speaker}/reference/prompt.csv",
+  "test_manifest": "models/cosyvoice3/manifests/{speaker}/test/test80_manifest.csv",
+  "base_model_note": "Provide a local Fun-CosyVoice3-0.5B pretrained model directory, including llm.pt, campplus.onnx, speech_tokenizer_v3.onnx, and CosyVoice-BlankEN.",
+  "final_finetuning_condition": "ARL7_attnmlp_r4_a8_lr5e6_acc4_drop10",
+  "reference_condition": "ref7_lt30s",
+  "reference_utterance_ids": [
+    "L50S03",
+    "L50S04",
+    "L50S07",
+    "L51S01",
+    "L52S05",
+    "L52S08",
+    "L53S01"
+  ],
+  "lora": {
+    "scope": "AR_LLM_only",
+    "rank": 4,
+    "alpha": 8,
+    "dropout": 0.1,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ]
+  },
+  "training": {
+    "max_epoch": 80,
+    "learning_rate": 5e-06,
+    "warmup_steps": 0,
+    "gradient_accumulation_steps": 4,
+    "scheduler": "constantlr",
+    "grad_clip": 1,
+    "train_seed": 42,
+    "train_rows_per_speaker": 573,
+    "validation_rows_per_speaker": 60
+  },
+  "generation": {
+    "mode_argument": "finetuned",
+    "reference_condition": "ref7_lt30s",
+    "speed": 1.0,
+    "generation_seed": 42
+  },
+  "checkpoint_selection": "Use the lora_epoch_*_whole adapter folder with the lowest validation loss recorded in adapter_info.yaml."
+}

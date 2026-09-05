@@ -1,0 +1,25 @@
+# Direct-dependency template for XTTS-v2 data preparation, fine-tuning, and test80 generation.
+# The `TTS` and `trainer` packages install additional Coqui/XTTS dependencies.
+name: xtts-v2-aru
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  - ffmpeg
+  - numpy
+  - scipy
+  - pandas
+  - matplotlib
+  - pytorch
+  - torchaudio
+  - pytorch-cuda=12.4
+  - pip:
+      - TTS
+      - trainer
+      - soundfile
+      - soxr
+      - tqdm
+      - tensorboard

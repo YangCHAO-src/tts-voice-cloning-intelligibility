@@ -1,0 +1,81 @@
+speaker,selected_order,sentence_id,transcript,gen_text,planned_output_name
+ID11,1,L01S05,rice is often served in round bowls,rice is often served in round bowls.,ID11_L01S05_fish_s2_pro_finetuned.wav
+ID11,2,L02S04,kick the ball straight and follow through,kick the ball straight and follow through.,ID11_L02S04_fish_s2_pro_finetuned.wav
+ID11,3,L02S05,help the woman get back to her feet,help the woman get back to her feet.,ID11_L02S05_fish_s2_pro_finetuned.wav
+ID11,4,L03S02,the fish twisted and turned on the bent hook,the fish twisted and turned on the bent hook.,ID11_L03S02_fish_s2_pro_finetuned.wav
+ID11,5,L03S06,two blue fish swam in the tank,two blue fish swam in the tank.,ID11_L03S06_fish_s2_pro_finetuned.wav
+ID11,6,L04S01,hoist the load to your left shoulder,hoist the load to your left shoulder.,ID11_L04S01_fish_s2_pro_finetuned.wav
+ID11,7,L04S09,the meal was cooked before the bell rang,the meal was cooked before the bell rang.,ID11_L04S09_fish_s2_pro_finetuned.wav
+ID11,8,L05S04,the wide road shimmered in the hot sun,the wide road shimmered in the hot sun.,ID11_L05S04_fish_s2_pro_finetuned.wav
+ID11,9,L05S06,lift the square stone over the fence,lift the square stone over the fence.,ID11_L05S06_fish_s2_pro_finetuned.wav
+ID11,10,L06S09,place a rosebush near the porch steps,place a rosebush near the porch steps.,ID11_L06S09_fish_s2_pro_finetuned.wav
+ID11,11,L08S06,a tame squirrel makes a nice pet,a tame squirrel makes a nice pet.,ID11_L08S06_fish_s2_pro_finetuned.wav
+ID11,12,L08S09,the pearl was worn in a thin silver ring,the pearl was worn in a thin silver ring.,ID11_L08S09_fish_s2_pro_finetuned.wav
+ID11,13,L09S02,see the cat glaring at the scared mouse,see the cat glaring at the scared mouse.,ID11_L09S02_fish_s2_pro_finetuned.wav
+ID11,14,L09S06,the grass curled around the fence post,the grass curled around the fence post.,ID11_L09S06_fish_s2_pro_finetuned.wav
+ID11,15,L09S08,men strive but seldom get rich,men strive but seldom get rich.,ID11_L09S08_fish_s2_pro_finetuned.wav
+ID11,16,L10S08,a tusk is used to make costly gifts,a tusk is used to make costly gifts.,ID11_L10S08_fish_s2_pro_finetuned.wav
+ID11,17,L10S10,the bill was paid every third week,the bill was paid every third week.,ID11_L10S10_fish_s2_pro_finetuned.wav
+ID11,18,L11S04,open the crate but don't break the glass,open the crate but don't break the glass.,ID11_L11S04_fish_s2_pro_finetuned.wav
+ID11,19,L11S05,add the sum to the product of these three,add the sum to the product of these three.,ID11_L11S05_fish_s2_pro_finetuned.wav
+ID11,20,L11S06,thieves who rob friends deserve jail,thieves who rob friends deserve jail.,ID11_L11S06_fish_s2_pro_finetuned.wav
+ID11,21,L13S08,the wharf could be seen at the farther shore,the wharf could be seen at the farther shore.,ID11_L13S08_fish_s2_pro_finetuned.wav
+ID11,22,L14S01,a cramp is no small danger on a swim,a cramp is no small danger on a swim.,ID11_L14S01_fish_s2_pro_finetuned.wav
+ID11,23,L14S04,two plus seven is less than ten,two plus seven is less than ten.,ID11_L14S04_fish_s2_pro_finetuned.wav
+ID11,24,L14S06,bring your problems to the wise chief,bring your problems to the wise chief.,ID11_L14S06_fish_s2_pro_finetuned.wav
+ID11,25,L14S09,we frown when events take a bad turn,we frown when events take a bad turn.,ID11_L14S09_fish_s2_pro_finetuned.wav
+ID11,26,L15S05,these thistles bend in a high wind,these thistles bend in a high wind.,ID11_L15S05_fish_s2_pro_finetuned.wav
+ID11,27,L16S04,the coffee stand is too high for the couch,the coffee stand is too high for the couch.,ID11_L16S04_fish_s2_pro_finetuned.wav
+ID11,28,L16S06,the pencils have all been used,the pencils have all been used.,ID11_L16S06_fish_s2_pro_finetuned.wav
+ID11,29,L16S10,the sofa cushion is red and of light weight,the sofa cushion is red and of light weight.,ID11_L16S10_fish_s2_pro_finetuned.wav
+ID11,30,L17S02,at that high level the air is pure,at that high level the air is pure.,ID11_L17S02_fish_s2_pro_finetuned.wav
+ID11,31,L18S01,steam hissed from the broken valve,steam hissed from the broken valve.,ID11_L18S01_fish_s2_pro_finetuned.wav
+ID11,32,L18S03,there was a sound of dry leaves outside,there was a sound of dry leaves outside.,ID11_L18S03_fish_s2_pro_finetuned.wav
+ID11,33,L18S05,torn scraps littered the stone floor,torn scraps littered the stone floor.,ID11_L18S05_fish_s2_pro_finetuned.wav
+ID11,34,L18S08,the new girl was fired today at noon,the new girl was fired today at noon.,ID11_L18S08_fish_s2_pro_finetuned.wav
+ID11,35,L19S01,acid burns holes in wool cloth,acid burns holes in wool cloth.,ID11_L19S01_fish_s2_pro_finetuned.wav
+ID11,36,L19S02,fairy tales should be fun to write,fairy tales should be fun to write.,ID11_L19S02_fish_s2_pro_finetuned.wav
+ID11,37,L19S07,we admire and love a good cook,we admire and love a good cook.,ID11_L19S07_fish_s2_pro_finetuned.wav
+ID11,38,L19S08,there the flood mark is ten inches,there the flood mark is ten inches.,ID11_L19S08_fish_s2_pro_finetuned.wav
+ID11,39,L21S03,float the soap on top of the bath water,float the soap on top of the bath water.,ID11_L21S03_fish_s2_pro_finetuned.wav
+ID11,40,L21S04,a blue crane is a tall wading bird,a blue crane is a tall wading bird.,ID11_L21S04_fish_s2_pro_finetuned.wav
+ID11,41,L22S10,the wreck occurred by the bank on main street,the wreck occurred by the bank on main street.,ID11_L22S10_fish_s2_pro_finetuned.wav
+ID11,42,L23S01,a pencil with black lead writes best,a pencil with black lead writes best.,ID11_L23S01_fish_s2_pro_finetuned.wav
+ID11,43,L24S04,they floated on the raft to sun their white backs,they floated on the raft to sun their white backs.,ID11_L24S04_fish_s2_pro_finetuned.wav
+ID11,44,L24S07,some ads serve to cheat buyers,some ads serve to cheat buyers.,ID11_L24S07_fish_s2_pro_finetuned.wav
+ID11,45,L24S08,jerk the rope and the bell rings weakly,jerk the rope and the bell rings weakly.,ID11_L24S08_fish_s2_pro_finetuned.wav
+ID11,46,L25S04,add salt before you fry the egg,add salt before you fry the egg.,ID11_L25S04_fish_s2_pro_finetuned.wav
+ID11,47,L25S10,jump the fence and hurry up the bank,jump the fence and hurry up the bank.,ID11_L25S10_fish_s2_pro_finetuned.wav
+ID11,48,L26S01,yell and clap as the curtain slides back,yell and clap as the curtain slides back.,ID11_L26S01_fish_s2_pro_finetuned.wav
+ID11,49,L26S06,the houses are built of red clay bricks,the houses are built of red clay bricks.,ID11_L26S06_fish_s2_pro_finetuned.wav
+ID11,50,L27S04,we are sure that one war is enough,we are sure that one war is enough.,ID11_L27S04_fish_s2_pro_finetuned.wav
+ID11,51,L27S06,the rude laugh filled the empty room,the rude laugh filled the empty room.,ID11_L27S06_fish_s2_pro_finetuned.wav
+ID11,52,L28S01,the horse trotted around the field at a brisk pace,the horse trotted around the field at a brisk pace.,ID11_L28S01_fish_s2_pro_finetuned.wav
+ID11,53,L28S02,find the twin who stole the pearl necklace,find the twin who stole the pearl necklace.,ID11_L28S02_fish_s2_pro_finetuned.wav
+ID11,54,L31S06,the tube was blown and the tire flat and useless,the tube was blown and the tire flat and useless.,ID11_L31S06_fish_s2_pro_finetuned.wav
+ID11,55,L31S07,it is late morning on the old wall clock,it is late morning on the old wall clock.,ID11_L31S07_fish_s2_pro_finetuned.wav
+ID11,56,L31S09,the last switch cannot be turned off,the last switch cannot be turned off.,ID11_L31S09_fish_s2_pro_finetuned.wav
+ID11,57,L32S06,the nozzle of the fire hose was bright brass,the nozzle of the fire hose was bright brass.,ID11_L32S06_fish_s2_pro_finetuned.wav
+ID11,58,L32S10,men think and plan and sometimes act,men think and plan and sometimes act.,ID11_L32S10_fish_s2_pro_finetuned.wav
+ID11,59,L33S01,fill the ink jar with sticky glue,fill the ink jar with sticky glue.,ID11_L33S01_fish_s2_pro_finetuned.wav
+ID11,60,L33S04,pack the records in a neat thin case,pack the records in a neat thin case.,ID11_L33S04_fish_s2_pro_finetuned.wav
+ID11,61,L33S09,glass will clink when struck by metal,glass will clink when struck by metal.,ID11_L33S09_fish_s2_pro_finetuned.wav
+ID11,62,L34S08,the zones merge in the central part of town,the zones merge in the central part of town.,ID11_L34S08_fish_s2_pro_finetuned.wav
+ID11,63,L34S09,a gem in the rough needs work to polish,a gem in the rough needs work to polish.,ID11_L34S09_fish_s2_pro_finetuned.wav
+ID11,64,L34S10,code is used when secrets are sent,code is used when secrets are sent.,ID11_L34S10_fish_s2_pro_finetuned.wav
+ID11,65,L35S06,"let it burn, it gives us warmth and comfort","let it burn, it gives us warmth and comfort.",ID11_L35S06_fish_s2_pro_finetuned.wav
+ID11,66,L36S06,just hoist it up and take it away,just hoist it up and take it away.,ID11_L36S06_fish_s2_pro_finetuned.wav
+ID11,67,L36S10,it takes a good trap to capture a bear,it takes a good trap to capture a bear.,ID11_L36S10_fish_s2_pro_finetuned.wav
+ID11,68,L37S09,he crawled with care along the ledge,he crawled with care along the ledge.,ID11_L37S09_fish_s2_pro_finetuned.wav
+ID11,69,L38S04,the fur of cats goes by many names,the fur of cats goes by many names.,ID11_L38S04_fish_s2_pro_finetuned.wav
+ID11,70,L38S08,a sash of gold silk will trim her dress,a sash of gold silk will trim her dress.,ID11_L38S08_fish_s2_pro_finetuned.wav
+ID11,71,L39S05,fake stones shine but cost little,fake stones shine but cost little.,ID11_L39S05_fish_s2_pro_finetuned.wav
+ID11,72,L40S02,a lathe cuts and trims any wood,a lathe cuts and trims any wood.,ID11_L40S02_fish_s2_pro_finetuned.wav
+ID11,73,L41S03,no cement will hold hard wood,no cement will hold hard wood.,ID11_L41S03_fish_s2_pro_finetuned.wav
+ID11,74,L41S04,we now have a new base for shipping,we now have a new base for shipping.,ID11_L41S04_fish_s2_pro_finetuned.wav
+ID11,75,L43S01,seed is needed to plant the spring corn,seed is needed to plant the spring corn.,ID11_L43S01_fish_s2_pro_finetuned.wav
+ID11,76,L45S04,breakfast buns are fine with a hot drink,breakfast buns are fine with a hot drink.,ID11_L45S04_fish_s2_pro_finetuned.wav
+ID11,77,L45S10,throw out the used paper cup and plate,throw out the used paper cup and plate.,ID11_L45S10_fish_s2_pro_finetuned.wav
+ID11,78,L46S09,to have is better than to wait and hope,to have is better than to wait and hope.,ID11_L46S09_fish_s2_pro_finetuned.wav
+ID11,79,L47S01,the music played on while they talked,the music played on while they talked.,ID11_L47S01_fish_s2_pro_finetuned.wav
+ID11,80,L47S06,the screen before the fire kept in the sparks,the screen before the fire kept in the sparks.,ID11_L47S06_fish_s2_pro_finetuned.wav

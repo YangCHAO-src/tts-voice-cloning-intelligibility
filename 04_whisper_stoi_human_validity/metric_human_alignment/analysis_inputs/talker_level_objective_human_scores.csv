@@ -1,0 +1,41 @@
+speaker,shared_condition,objective_metric,human_listener_kcr,objective_score_mean_4snr
+ID01,Human original,Whisper KCR,0.663125,0.85125
+ID03,Human original,Whisper KCR,0.583125,0.756875
+ID04,Human original,Whisper KCR,0.65875,0.809375
+ID06,Human original,Whisper KCR,0.419375,0.6175
+ID07,Human original,Whisper KCR,0.625625,0.646875
+ID08,Human original,Whisper KCR,0.58375,0.684375
+ID09,Human original,Whisper KCR,0.30875,0.4075
+ID10,Human original,Whisper KCR,0.4,0.470625
+ID11,Human original,Whisper KCR,0.658125,0.828125
+ID12,Human original,Whisper KCR,0.49625,0.723125
+ID01,Human original,STOI,0.663125,0.690529483354205
+ID03,Human original,STOI,0.583125,0.64691876727958
+ID04,Human original,STOI,0.65875,0.739369066246207
+ID06,Human original,STOI,0.419375,0.696969207530856
+ID07,Human original,STOI,0.625625,0.713931498976917
+ID08,Human original,STOI,0.58375,0.732910461749549
+ID09,Human original,STOI,0.30875,0.631423888356891
+ID10,Human original,STOI,0.4,0.683594239000946
+ID11,Human original,STOI,0.658125,0.732138684003466
+ID12,Human original,STOI,0.49625,0.722449586044508
+ID01,ElevenLabs clone,Whisper KCR,0.7125,0.76625
+ID03,ElevenLabs clone,Whisper KCR,0.66125,0.68875
+ID04,ElevenLabs clone,Whisper KCR,0.760625,0.783125
+ID06,ElevenLabs clone,Whisper KCR,0.60375,0.648125
+ID07,ElevenLabs clone,Whisper KCR,0.7625,0.784375
+ID08,ElevenLabs clone,Whisper KCR,0.693125,0.723125
+ID09,ElevenLabs clone,Whisper KCR,0.53125,0.57375
+ID10,ElevenLabs clone,Whisper KCR,0.6125,0.605
+ID11,ElevenLabs clone,Whisper KCR,0.7125,0.73625
+ID12,ElevenLabs clone,Whisper KCR,0.67125,0.68
+ID01,ElevenLabs clone,STOI,0.7125,0.640683696599662
+ID03,ElevenLabs clone,STOI,0.66125,0.638103859267888
+ID04,ElevenLabs clone,STOI,0.760625,0.69754742752586
+ID06,ElevenLabs clone,STOI,0.60375,0.674532360591003
+ID07,ElevenLabs clone,STOI,0.7625,0.710104764970798
+ID08,ElevenLabs clone,STOI,0.693125,0.70322933343773
+ID09,ElevenLabs clone,STOI,0.53125,0.639164055685851
+ID10,ElevenLabs clone,STOI,0.6125,0.668963312731894
+ID11,ElevenLabs clone,STOI,0.7125,0.68907680797256
+ID12,ElevenLabs clone,STOI,0.67125,0.689605085115555

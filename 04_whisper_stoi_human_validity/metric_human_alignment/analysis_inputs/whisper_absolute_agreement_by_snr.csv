@@ -1,0 +1,9 @@
+shared_condition,snr_db,human_listener_kcr,whisper_kcr,whisper_minus_human_listener,whisper_correct_keywords,whisper_total_keywords,human_listener_correct_keywords,human_listener_total_keywords,human_listener_trials
+Human original,-6,0.191,0.315,0.124,1260,4000,762,4000,800
+Human original,-3,0.445,0.629,0.184,2517,4000,1781,4000,800
+Human original,0,0.694,0.838,0.14400000000000002,3353,4000,2774,4000,800
+Human original,3,0.83,0.93,0.10000000000000009,3722,4000,3318,4000,800
+ElevenLabs clone,-6,0.32,0.264,-0.055999999999999994,1054,4000,1278,4000,800
+ElevenLabs clone,-3,0.624,0.666,0.04200000000000004,2665,4000,2496,4000,800
+ElevenLabs clone,0,0.824,0.904,0.08000000000000007,3616,4000,3295,4000,800
+ElevenLabs clone,3,0.921,0.962,0.040999999999999925,3849,4000,3685,4000,800

@@ -1,0 +1,3 @@
+shared_condition,n_snr,n_speakers,human_listener_kcr_raw_from_trial_csv,human_listener_kcr_reported_in_dissertation,whisper_glmm_equal_snr_kcr,whisper_glmm_se,whisper_glmm_ci_low,whisper_glmm_ci_high,source_note
+Human original,4,10,0.5396875,0.541,0.6920899765602879,0.0327667869591476,0.6278682542312619,0.7563116988893139,Human-listener reported values reproduce the dissertation text; raw values are re-aggregated from the trial-level listener CSV.
+ElevenLabs clone,4,10,0.6721250000000001,0.675,0.7082649606301405,0.02654604124098,0.6562356758657046,0.7602942453945765,Human-listener reported values reproduce the dissertation text; raw values are re-aggregated from the trial-level listener CSV.

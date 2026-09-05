@@ -1,0 +1,15 @@
+name: whisper-statistics-r
+channels:
+  - conda-forge
+dependencies:
+  - r-base
+  - r-car
+  - r-dplyr
+  - r-emmeans
+  - r-ggplot2
+  - r-lme4
+  - r-patchwork
+  - r-readr
+  - r-scales
+  - r-tibble
+  - r-tidyr

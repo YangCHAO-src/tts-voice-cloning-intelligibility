@@ -1,0 +1,25 @@
+{
+  "model": "CosyVoice3",
+  "mode": "zero_shot",
+  "test80_generation_script": "models/cosyvoice3/scripts/generate_cosyvoice3_test80_audio.py",
+  "runtime_root": "<PROJECT_ROOT>/Fun-CosyVoice3",
+  "test_manifest": "models/cosyvoice3/manifests/{speaker}/test/test80_manifest.csv",
+  "reference_manifest": "models/cosyvoice3/manifests/{speaker}/reference/prompt.csv",
+  "base_model_note": "Provide a local Fun-CosyVoice3-0.5B pretrained model directory.",
+  "run_label": "cosyvoice3_zeroshot_ref7_lt30s",
+  "reference_condition": "ref7_lt30s",
+  "reference_utterance_ids": [
+    "L50S03",
+    "L50S04",
+    "L50S07",
+    "L51S01",
+    "L52S05",
+    "L52S08",
+    "L53S01"
+  ],
+  "generation": {
+    "mode_argument": "zeroshot",
+    "speed": 1.0,
+    "generation_seed": 42
+  }
+}

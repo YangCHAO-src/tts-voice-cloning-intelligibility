@@ -1,0 +1,68 @@
+{
+  "model": "Fish Audio S2-Pro",
+  "mode": "fine_tuning",
+  "data_preparation_script": "models/fish_audio_s2_pro/scripts/fine_tuning/prepare_fish_finetuning_data.py",
+  "speaker_specific_finetuning_script": "models/fish_audio_s2_pro/scripts/fine_tuning/run_speaker_specific_lora_finetuning.py",
+  "test80_generation_script": "models/fish_audio_s2_pro/scripts/generate_fish_test80_audio.py",
+  "global_aru_manifest": "global_aru_data_manifests/aru_audio_library_manifest.csv",
+  "runtime_root": "<PROJECT_ROOT>/Fish_Audio_S2_Pro",
+  "dataset_manifest_root": "models/fish_audio_s2_pro/manifests/{speaker}",
+  "train_manifest": "models/fish_audio_s2_pro/manifests/{speaker}/train/train_manifest.csv",
+  "val_manifest": "models/fish_audio_s2_pro/manifests/{speaker}/val/val_manifest.csv",
+  "reference_manifest": "models/fish_audio_s2_pro/manifests/{speaker}/reference/reference_chunks.csv",
+  "test_manifest": "models/fish_audio_s2_pro/manifests/{speaker}/test/test80_manifest.csv",
+  "native_lora_config": "models/fish_audio_s2_pro/configs/r_32_alpha_16.yaml",
+  "base_model_note": "Provide a local Fish Audio S2-Pro pretrained model directory, including codec.pth.",
+  "final_finetuning_condition": "s2pro_lora_r32_fast_ar_lr1e4_cosine_es_bs1_ga9",
+  "run_label": "lr1e4_fast_ar_cosine_es",
+  "reference_condition": "A",
+  "reference_utterance_ids": [
+    "L50S03",
+    "L50S04",
+    "L50S07",
+    "L51S01"
+  ],
+  "lora": {
+    "scope": "fast_AR_only_slow_AR_frozen",
+    "rank": 32,
+    "alpha": 16,
+    "dropout": 0.01,
+    "target_modules": [
+      "fast_embeddings",
+      "fast_output",
+      "fast_layers.attention.wqkv",
+      "fast_layers.attention.wo",
+      "fast_layers.feed_forward.w1",
+      "fast_layers.feed_forward.w2",
+      "fast_layers.feed_forward.w3"
+    ]
+  },
+  "training": {
+    "learning_rate": 0.0001,
+    "batch_size": 1,
+    "gradient_accumulation_steps": 9,
+    "max_steps": 1000,
+    "steps_per_epoch": 60,
+    "validation_check_interval": 540,
+    "limit_validation_batches": 60,
+    "lr_scheduler": "cosine_with_warmup",
+    "warmup_steps": 100,
+    "early_stopping_monitor": "val/loss",
+    "early_stopping_patience": 5,
+    "early_stopping_min_delta": 0.001,
+    "train_rows_per_speaker": 576,
+    "validation_rows_per_speaker": 60
+  },
+  "generation": {
+    "mode_argument": "finetuned",
+    "reference_condition": "A",
+    "chunk_length": 300,
+    "max_new_tokens": 1024,
+    "top_p": 0.8,
+    "temperature": 0.8,
+    "repetition_penalty": 1.1,
+    "latency": "normal",
+    "generation_seed": 42
+  },
+  "checkpoint_selection": "Use best_val_loss.ckpt from each speaker's final LoRA run, then merge it with the base Fish Audio S2-Pro model for generation."
+}

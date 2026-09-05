@@ -1,0 +1,33 @@
+{
+  "stage": "04_whisper_stoi_human_validity",
+  "shared_conditions": [
+    "Human original",
+    "ElevenLabs clone"
+  ],
+  "shared_snr_db": [
+    -6,
+    -3,
+    0,
+    3
+  ],
+  "objective_metrics": [
+    "Whisper KCR",
+    "STOI"
+  ],
+  "talker_level_unit": "speaker means averaged across the four shared SNRs",
+  "retained_inputs": [
+    "metric_human_alignment/analysis_inputs/talker_level_objective_human_scores.csv",
+    "metric_human_alignment/analysis_inputs/whisper_absolute_agreement_by_snr.csv",
+    "metric_human_alignment/analysis_inputs/whisper_absolute_agreement_summary_inputs.csv"
+  ],
+  "retained_outputs": [
+    "metric_human_alignment/results/talker_level_alignment_table.csv",
+    "metric_human_alignment/results/whisper_absolute_agreement_check.csv",
+    "metric_human_alignment/figures/talker_level_objective_human_alignment.png"
+  ],
+  "notes": [
+    "The main validity table uses talker-level regression/R-squared values.",
+    "The Whisper absolute-agreement check uses Whisper GLMM equal-SNR estimates because those are the values reported in the dissertation text.",
+    "STOI is not interpreted as same-scale absolute KCR."
+  ]
+}

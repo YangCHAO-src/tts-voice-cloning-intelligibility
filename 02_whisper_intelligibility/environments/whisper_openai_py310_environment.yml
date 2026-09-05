@@ -1,0 +1,12 @@
+name: whisper-openai-py310
+channels:
+  - conda-forge
+  - pytorch
+dependencies:
+  - python=3.10
+  - ffmpeg
+  - pip
+  - pytorch
+  - matplotlib
+  - pip:
+      - openai-whisper==20250625

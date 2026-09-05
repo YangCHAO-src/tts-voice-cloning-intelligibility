@@ -1,0 +1,41 @@
+condition_id,model,version,snr_db,n_utterances,total_keywords_correct,total_keywords,mean_keyword_correct_rate,pooled_keyword_accuracy
+cosyvoice3_finetune,CosyVoice3,fine-tuning,-6,800,1655,4000,0.413750,0.413750
+cosyvoice3_finetune,CosyVoice3,fine-tuning,-3,800,2936,4000,0.734000,0.734000
+cosyvoice3_finetune,CosyVoice3,fine-tuning,0,800,3595,4000,0.898750,0.898750
+cosyvoice3_finetune,CosyVoice3,fine-tuning,3,800,3801,4000,0.950250,0.950250
+cosyvoice3_zeroshot,CosyVoice3,zero-shot,-6,800,1806,4000,0.451500,0.451500
+cosyvoice3_zeroshot,CosyVoice3,zero-shot,-3,800,3092,4000,0.773000,0.773000
+cosyvoice3_zeroshot,CosyVoice3,zero-shot,0,800,3653,4000,0.913250,0.913250
+cosyvoice3_zeroshot,CosyVoice3,zero-shot,3,800,3824,4000,0.956000,0.956000
+elevenlabs_clone,ElevenLabs,clone,-6,800,1054,4000,0.263500,0.263500
+elevenlabs_clone,ElevenLabs,clone,-3,800,2665,4000,0.666250,0.666250
+elevenlabs_clone,ElevenLabs,clone,0,800,3616,4000,0.904000,0.904000
+elevenlabs_clone,ElevenLabs,clone,3,800,3849,4000,0.962250,0.962250
+f5_tts_finetune,F5-TTS,fine-tuning,-6,800,1386,4000,0.346500,0.346500
+f5_tts_finetune,F5-TTS,fine-tuning,-3,800,2728,4000,0.682000,0.682000
+f5_tts_finetune,F5-TTS,fine-tuning,0,800,3568,4000,0.892000,0.892000
+f5_tts_finetune,F5-TTS,fine-tuning,3,800,3812,4000,0.953000,0.953000
+f5_tts_zeroshot,F5-TTS,zero-shot,-6,800,1426,4000,0.356500,0.356500
+f5_tts_zeroshot,F5-TTS,zero-shot,-3,800,2721,4000,0.680250,0.680250
+f5_tts_zeroshot,F5-TTS,zero-shot,0,800,3529,4000,0.882250,0.882250
+f5_tts_zeroshot,F5-TTS,zero-shot,3,800,3798,4000,0.949500,0.949500
+fish_audio_finetune,Fish Audio,fine-tuning,-6,800,1097,4000,0.274250,0.274250
+fish_audio_finetune,Fish Audio,fine-tuning,-3,800,2556,4000,0.639000,0.639000
+fish_audio_finetune,Fish Audio,fine-tuning,0,800,3513,4000,0.878250,0.878250
+fish_audio_finetune,Fish Audio,fine-tuning,3,800,3817,4000,0.954250,0.954250
+fish_audio_zeroshot,Fish Audio,zero-shot,-6,800,1141,4000,0.285250,0.285250
+fish_audio_zeroshot,Fish Audio,zero-shot,-3,800,2670,4000,0.667500,0.667500
+fish_audio_zeroshot,Fish Audio,zero-shot,0,800,3565,4000,0.891250,0.891250
+fish_audio_zeroshot,Fish Audio,zero-shot,3,800,3846,4000,0.961500,0.961500
+human_original,Human,original,-6,800,1260,4000,0.315000,0.315000
+human_original,Human,original,-3,800,2517,4000,0.629250,0.629250
+human_original,Human,original,0,800,3353,4000,0.838250,0.838250
+human_original,Human,original,3,800,3722,4000,0.930500,0.930500
+xtts_v2_finetune,XTTS-v2,fine-tuning,-6,800,1568,4000,0.392000,0.392000
+xtts_v2_finetune,XTTS-v2,fine-tuning,-3,800,2847,4000,0.711750,0.711750
+xtts_v2_finetune,XTTS-v2,fine-tuning,0,800,3548,4000,0.887000,0.887000
+xtts_v2_finetune,XTTS-v2,fine-tuning,3,800,3797,4000,0.949250,0.949250
+xtts_v2_zeroshot,XTTS-v2,zero-shot,-6,800,1281,4000,0.320250,0.320250
+xtts_v2_zeroshot,XTTS-v2,zero-shot,-3,800,2794,4000,0.698500,0.698500
+xtts_v2_zeroshot,XTTS-v2,zero-shot,0,800,3522,4000,0.880500,0.880500
+xtts_v2_zeroshot,XTTS-v2,zero-shot,3,800,3801,4000,0.950250,0.950250
