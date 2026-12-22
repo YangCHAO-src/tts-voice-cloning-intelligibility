@@ -585,11 +585,10 @@ def rolling_mean(values: list[float], window: int) -> list[float]:
     return smoothed
 
 
-def save_loss_only_plot(path: Path, loss_rows: list[dict[str, object]], speaker: str) -> tuple[Path, Path]:
+def save_loss_only_plot(path: Path, loss_rows: list[dict[str, object]], speaker: str) -> Path:
     """Save a loss-only train/validation figure for CosyVoice3."""
     # Render the final training diagnostic figure from the compact loss table.
-    # The figure intentionally excludes learning rate so it matches the dissertation
-    # style used for the other TTS fine-tuning diagnostics.
+    # Plot training and validation loss from the compact loss table.
     os.environ.setdefault("MPLCONFIGDIR", str(path.parent / ".matplotlib"))
     Path(os.environ["MPLCONFIGDIR"]).mkdir(parents=True, exist_ok=True)
     import matplotlib
@@ -633,10 +632,8 @@ def save_loss_only_plot(path: Path, loss_rows: list[dict[str, object]], speaker:
 
     path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(path, dpi=300)
-    pdf_path = path.with_suffix(".pdf")
-    fig.savefig(pdf_path)
     plt.close(fig)
-    return path, pdf_path
+    return path
 
 
 def write_loss_diagnostics(tb_dir: Path, diagnostics_dir: Path, speaker: str, run_tag: str, steps_per_epoch: float | None) -> None:
@@ -653,7 +650,7 @@ def write_loss_diagnostics(tb_dir: Path, diagnostics_dir: Path, speaker: str, ru
         loss_rows,
         ["epoch", "train_loss", "validation_loss", "train_points", "validation_points"],
     )
-    png_path, pdf_path = save_loss_only_plot(diagnostics_dir / "training_validation_loss.png", loss_rows, speaker)
+    png_path = save_loss_only_plot(diagnostics_dir / "training_validation_loss.png", loss_rows, speaker)
     summary = {
         "speaker": speaker,
         "run_tag": run_tag,
@@ -663,7 +660,6 @@ def write_loss_diagnostics(tb_dir: Path, diagnostics_dir: Path, speaker: str, ru
         "n_scalar_points": len(rows),
         "n_loss_epochs": len(loss_rows),
         "plot_png": str(png_path),
-        "plot_pdf": str(pdf_path),
     }
     (diagnostics_dir / "training_diagnostics_summary.json").write_text(
         json.dumps(summary, indent=2, ensure_ascii=True) + "\n",
@@ -714,7 +710,7 @@ def main() -> None:
 
     if not args.skip_feature_extraction:
         # CosyVoice training consumes parquet/data.list. Generate it from the
-        # prepared Kaldi files when it is missing or when the user requests a refresh.
+        # prepared Kaldi files when it is missing or --force-feature-extraction is set.
         data_root = cosyvoice_project_root / "fine_tuning" / "data" / args.speaker
         feature_model_dir = args.onnx_path
         if feature_model_dir is None and args.qwen_pretrain_path is not None:
@@ -858,7 +854,7 @@ def main() -> None:
         dist.destroy_process_group(group_join)
 
     # On rank 0, record the selected adapter path and export the loss-only
-    # diagnostics used for inspection and dissertation figures.
+    # diagnostics used for inspection and figures.
     if int(os.environ.get("RANK", 0)) == 0:
         best_adapter = select_best_adapter(args.model_dir)
         (run_root / "selected_lora_adapter.txt").write_text(str(best_adapter) + "\n", encoding="utf-8")

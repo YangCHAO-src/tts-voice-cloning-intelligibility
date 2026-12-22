@@ -242,9 +242,9 @@ def save_training_validation_plot(
     epoch_rows: list[dict[str, float]],
     out_dir: Path,
     title: str,
-) -> tuple[Path, Path]:
-    """Save an Appendix-style XTTS train/validation loss plot for one speaker."""
-    # Generate one static PNG/PDF loss figure from the epoch-level diagnostic table.
+) -> Path:
+    """Save an XTTS train/validation loss plot for one speaker."""
+    # Generate the loss figure from the epoch-level diagnostic table.
     os.environ.setdefault("MPLCONFIGDIR", str(out_dir / ".matplotlib"))
     Path(os.environ["MPLCONFIGDIR"]).mkdir(parents=True, exist_ok=True)
 
@@ -296,11 +296,9 @@ def save_training_validation_plot(
     fig.tight_layout()
 
     png_path = out_dir / "training_validation_loss.png"
-    pdf_path = out_dir / "training_validation_loss.pdf"
     fig.savefig(png_path, dpi=300)
-    fig.savefig(pdf_path)
     plt.close(fig)
-    return png_path, pdf_path
+    return png_path
 
 
 def create_xtts_training_diagnostics(
@@ -373,14 +371,13 @@ def create_xtts_training_diagnostics(
         return
 
     try:
-        png_path, pdf_path = save_training_validation_plot(epoch_rows, out_dir, title)
+        png_path = save_training_validation_plot(epoch_rows, out_dir, title)
     except Exception as exc:  # pragma: no cover - plotting should not fail training
         print(f"[WARN] Training diagnostics CSVs were written, but plot creation failed: {exc}")
         return
 
     print(f"Wrote XTTS training diagnostics to {out_dir}")
     print(f"Wrote {png_path}")
-    print(f"Wrote {pdf_path}")
 
 
 def read_monitor_sentences(path: Path, max_count: int) -> list[dict[str, str]]:
@@ -581,7 +578,7 @@ def main(args: argparse.Namespace) -> None:
     )
 
     # Save a compact run config next to the checkpoint outputs for later
-    # auditing and manuscript-method cross-checking.
+    # auditing the recorded training configuration.
     run_config = {
         "speaker": args.speaker,
         "run_tag": args.run_tag,

@@ -7,8 +7,7 @@ suppressPackageStartupMessages({
   library(readr)
 })
 
-# This script keeps the pooled-across-SNR talker-level analysis used for the
-# dissertation figure.
+# Rebuild the pooled-across-SNR talker-level analysis and figure.
 
 # Locate this script so the analysis can be run from any working directory.
 get_script_dir <- function() {
@@ -47,8 +46,8 @@ condition_order <- c(
 )
 
 condition_label_lookup <- c(
-  cosyvoice3_finetune = "CosyVoice3 fine-tuning",
-  cosyvoice3_zeroshot = "CosyVoice3 zero-shot",
+  cosyvoice3_finetune = "Fun-CosyVoice3 fine-tuning",
+  cosyvoice3_zeroshot = "Fun-CosyVoice3 zero-shot",
   fish_audio_finetune = "Fish Audio fine-tuning",
   fish_audio_zeroshot = "Fish Audio zero-shot",
   xtts_v2_finetune = "XTTS-v2 fine-tuning",
@@ -93,7 +92,7 @@ if (nrow(bad_keyword_counts) > 0) {
   stop("Found ", nrow(bad_keyword_counts), " rows with n_keywords_correct outside 0..5.")
 }
 
-# Aggregate each condition to one pooled KCR value per talker.
+# Aggregate each condition to one pooled keyword recognition accuracy value per talker.
 speaker_kcr_pooled <- dat %>%
   group_by(condition_id, model, version, speaker) %>%
   summarise(
@@ -104,7 +103,7 @@ speaker_kcr_pooled <- dat %>%
     .groups = "drop"
   )
 
-# Use the human-original talker KCR as the x-axis reference for every clone condition.
+# Use the human-original talker keyword recognition accuracy as the x-axis reference for every clone condition.
 human_pooled <- speaker_kcr_pooled %>%
   filter(condition_id == "human_original") %>%
   select(speaker, human_kcr = kcr)
@@ -134,7 +133,7 @@ safe_cor_p <- function(x, y, method = "pearson") {
   suppressWarnings(cor.test(x, y, method = method, exact = FALSE)$p.value)
 }
 
-# Estimate the linear slope of cloned KCR as a function of human-original KCR.
+# Estimate the linear slope of cloned keyword recognition accuracy as a function of human-original keyword recognition accuracy.
 safe_lm_slope <- function(y, x) {
   if (length(unique(x)) < 2 || length(unique(y)) < 2) return(NA_real_)
   as.numeric(coef(lm(y ~ x))[2])
@@ -146,7 +145,7 @@ safe_lm_p <- function(y, x) {
   as.numeric(summary(lm(y ~ x))$coefficients[2, 4])
 }
 
-# Compare the between-talker KCR range in cloned speech with the human range.
+# Compare the between-talker keyword recognition accuracy range in cloned speech with the human range.
 safe_range_ratio <- function(synth, human) {
   human_range <- diff(range(human))
   synth_range <- diff(range(synth))
@@ -154,7 +153,7 @@ safe_range_ratio <- function(synth, human) {
   synth_range / human_range
 }
 
-# Compare the between-talker KCR standard deviation in cloned speech with the human standard deviation.
+# Compare the between-talker keyword recognition accuracy standard deviation in cloned speech with the human standard deviation.
 safe_sd_ratio <- function(synth, human) {
   human_sd <- sd(human)
   synth_sd <- sd(synth)
@@ -258,7 +257,7 @@ write_csv(metrics_pooled, file.path(output_dir, "talker_correspondence_metrics_p
 speaker_delta_pooled_plot <- speaker_delta_pooled %>%
   mutate(
     condition_facet = factor(condition_label(condition_id), levels = condition_facet_levels),
-    model_facet = factor(model, levels = c("CosyVoice3", "Fish Audio", "XTTS-v2", "F5-TTS", "ElevenLabs")),
+    model_facet = factor(recode(model, "CosyVoice3" = "Fun-CosyVoice3"), levels = c("Fun-CosyVoice3", "Fish Audio", "XTTS-v2", "F5-TTS", "ElevenLabs")),
     version_plot = case_when(
       version == "fine-tuning" ~ "Fine-tuned",
       version == "zero-shot" ~ "Zero-shot",
@@ -296,7 +295,19 @@ overlay_panel_theme <- theme_bw(base_size = 16) +
     plot.margin = margin(3, 4, 3, 4)
   )
 
-# Draw one panel comparing cloned-speech talker KCR with human-original talker KCR.
+annotation_data <- metrics_pooled %>%
+  mutate(
+    model_plot = recode(model, "CosyVoice3" = "Fun-CosyVoice3"),
+    version_plot = case_when(version == "zero-shot" ~ "Zero-shot",
+                             version == "fine-tuning" ~ "Fine-tuned",
+                             TRUE ~ "ElevenLabs"),
+    label = paste0(version_plot, ": r = ", sprintf("%.2f", pearson),
+                   ", β = ", sprintf("%.2f", slope)),
+    x = 0.885,
+    y = if_else(version_plot == "Zero-shot", 0.437, 0.382)
+  )
+
+# Draw one panel comparing cloned-speech talker keyword recognition accuracy with human-original talker keyword recognition accuracy.
 plot_preservation_model_panel <- function(model_name, show_y_title = FALSE, show_y_text = FALSE, show_x_title = FALSE) {
   panel_data <- speaker_delta_pooled_plot %>%
     filter(model_facet == model_name)
@@ -305,6 +316,10 @@ plot_preservation_model_panel <- function(model_name, show_y_title = FALSE, show
     geom_abline(slope = 1, intercept = 0, linetype = "dashed", color = "grey50", linewidth = 0.65) +
     geom_smooth(aes(group = version_plot, linetype = version_plot), method = "lm", se = FALSE, linewidth = 0.95) +
     geom_point(size = 2.65, alpha = 0.92) +
+    geom_text(data = annotation_data %>% filter(model_plot == model_name),
+              aes(x = x, y = y, label = label, color = version_plot),
+              inherit.aes = FALSE, hjust = 1, vjust = 0.5, size = 5,
+              show.legend = FALSE) +
     coord_cartesian(xlim = c(0.35, 0.9), ylim = c(0.35, 0.9)) +
     scale_x_continuous(breaks = seq(0.4, 0.9, by = 0.1)) +
     scale_y_continuous(breaks = seq(0.4, 0.9, by = 0.1)) +
@@ -313,8 +328,8 @@ plot_preservation_model_panel <- function(model_name, show_y_title = FALSE, show
     scale_linetype_manual(values = overlay_linetypes, drop = FALSE) +
     labs(
       title = model_name,
-      x = if (show_x_title) "Human-original talker KCR" else NULL,
-      y = if (show_y_title) "Cloned-speech talker KCR" else NULL
+      x = if (show_x_title) "Human-original keyword\nrecognition accuracy" else NULL,
+      y = if (show_y_title) "Cloned-speech keyword\nrecognition accuracy" else NULL
     ) +
     overlay_panel_theme +
     theme(
@@ -358,7 +373,7 @@ legend_panel <- ggplot(legend_data, aes(x = x, y = y, color = version_plot, shap
   )
 
 p_preservation_overlay <- (
-  plot_preservation_model_panel("CosyVoice3", show_y_title = TRUE, show_y_text = TRUE) |
+  plot_preservation_model_panel("Fun-CosyVoice3", show_y_title = TRUE, show_y_text = TRUE) |
     plot_preservation_model_panel("Fish Audio") |
     plot_preservation_model_panel("XTTS-v2")
 ) / (

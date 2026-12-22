@@ -53,7 +53,7 @@ GLOBAL_TRAIN_SEED = 666
 
 
 def default_run_tag(speaker: str) -> str:
-    """Return the final run tag used for one speaker in the dissertation."""
+    """Return the selected run tag for one speaker."""
     # F5-TTS has one documented asymmetry: ID01 used the final checkpoint from
     # the earlier seed-robustness run, while the other nine speakers used the
     # later 9-speaker batch with the same selected hyperparameters.
@@ -788,8 +788,8 @@ def export_tensorboard_scalars(event_root: Path, out_dir: Path) -> dict[str, obj
     return {"event_dir": str(event_dir), "exported_tags": exported}
 
 
-def save_loss_only_plot(rows: list[dict[str, object]], out_dir: Path, title: str) -> tuple[Path, Path]:
-    """Save an Appendix-style loss-only train/validation curve for F5-TTS."""
+def save_loss_only_plot(rows: list[dict[str, object]], out_dir: Path, title: str) -> Path:
+    """Save a train/validation loss curve for F5-TTS."""
     # Configure Matplotlib inside the diagnostics folder so headless cluster
     # jobs do not need to write into a shared or user-level config directory.
     os.environ.setdefault("MPLCONFIGDIR", str(out_dir / ".matplotlib"))
@@ -841,11 +841,9 @@ def save_loss_only_plot(rows: list[dict[str, object]], out_dir: Path, title: str
     fig.tight_layout()
 
     png_path = out_dir / "training_validation_loss.png"
-    pdf_path = out_dir / "training_validation_loss.pdf"
     fig.savefig(png_path, dpi=300)
-    fig.savefig(pdf_path)
     plt.close(fig)
-    return png_path, pdf_path
+    return png_path
 
 
 def create_f5_training_diagnostics(
@@ -897,7 +895,7 @@ def create_f5_training_diagnostics(
 
     best_row = min(history_rows, key=lambda row: float(row["validation_loss"]))
     title = f"F5-TTS Speaker {speaker_number(speaker)} training/validation history"
-    png_path, pdf_path = save_loss_only_plot(history_rows, out_dir, title)
+    png_path = save_loss_only_plot(history_rows, out_dir, title)
 
     tensorboard_summary = {"event_dir": "", "exported_tags": []}
     if tensorboard_event_root is not None and tensorboard_event_root.exists():
@@ -912,7 +910,6 @@ def create_f5_training_diagnostics(
         "best_validation_loss": best_row["validation_loss"],
         "final_validation_loss": history_rows[-1]["validation_loss"],
         "plot_png": str(png_path),
-        "plot_pdf": str(pdf_path),
         "tensorboard": tensorboard_summary,
     }
     (out_dir / "training_diagnostics_summary.json").write_text(
@@ -921,7 +918,6 @@ def create_f5_training_diagnostics(
     )
     print(f"Wrote F5-TTS training diagnostics to {out_dir}")
     print(f"Wrote {png_path}")
-    print(f"Wrote {pdf_path}")
 
 
 def parse_args() -> argparse.Namespace:
@@ -1150,7 +1146,7 @@ def main() -> None:
             validation_repeats=args.validation_repeats,
         )
         if not args.disable_diagnostics and trainer.is_main:
-            # Write the loss-only Appendix-style figure immediately after
+            # Write the training-loss figure immediately after
             # training so the checkpoint folder contains its own provenance.
             create_f5_training_diagnostics(
                 checkpoint_dir / "epoch_metrics.csv",

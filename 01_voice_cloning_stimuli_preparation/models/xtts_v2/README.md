@@ -2,7 +2,7 @@
 
 ## Environment
 
-Use `../../environments/xtts_v2_environment.yml` for XTTS-v2 data preparation, speaker-specific fine-tuning, and test80 generation. The file is a reproduction template; pin exact package versions after validating the target CUDA/PyTorch setup.
+Use `../../environments/xtts_v2_environment.yml` for XTTS-v2 data preparation, speaker-specific fine-tuning, and test80 generation. The environment file lists the packages used for this workflow.
 
 Final fine-tuned condition: `H_bs3_ga38_lr2e6_ref10_gcl15_20260601`.
 
@@ -90,4 +90,4 @@ The public scripts do not assume a specific local or cluster path layout. Provid
 
 ## Citation Notes
 
-Model/checkpoint provenance and dissertation citation notes are documented in `../../docs/model_sources_and_citations.md`.
+Model/checkpoint provenance and citation notes are documented in `../../docs/model_sources_and_citations.md`.

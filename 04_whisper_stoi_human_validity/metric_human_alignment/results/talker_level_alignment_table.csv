@@ -1,5 +1,5 @@
 shared_condition,objective_metric,n_speakers,pearson_r,pearson_p,regression_slope_objective_on_human,regression_intercept_objective_on_human,regression_r2
-Human original,Whisper KCR,10,0.902119,0.000356,1.060717,0.107107,0.813818
+Human original,Whisper keyword recognition accuracy,10,0.902119,0.000356,1.060717,0.107107,0.813818
 Human original,STOI,10,0.600096,0.066633,0.175061,0.604545,0.360116
-ElevenLabs clone,Whisper KCR,10,0.970464,3e-06,0.975915,0.042938,0.941801
+ElevenLabs clone,Whisper keyword recognition accuracy,10,0.970464,3e-06,0.975915,0.042938,0.941801
 ElevenLabs clone,STOI,10,0.596525,0.0687,0.224912,0.523932,0.355842

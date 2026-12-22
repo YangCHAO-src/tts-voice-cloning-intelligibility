@@ -1,20 +1,20 @@
 # Whisper Keyword Intelligibility
 
-This stage contains the Whisper-based keyword-intelligibility workflow for the final four-SNR noisy stimuli. Whisper large-v3 is used as an ASR-based intelligibility proxy: each transcription is scored against the fixed five-keyword answer sheet, producing sentence-level keyword-correct rate (KCR).
+This stage contains the Whisper-based keyword-intelligibility workflow for the final four-SNR noisy stimuli. Whisper large-v3 is used as an ASR-based intelligibility proxy: each transcription is scored against the fixed five-keyword answer sheet, producing sentence-level keyword recognition accuracy (keyword recognition accuracy).
 
-The retained stage follows the dissertation workflow: build the noisy-stimulus manifest, transcribe the 32,000 noisy utterances, score the fixed keywords, audit the scoring output, and run the dissertation-facing analyses.
+This stage follows this workflow: build the noisy-stimulus manifest, transcribe the 32,000 noisy utterances, score the fixed keywords, audit the scoring output, and run the analyses.
 
 ## Structure
 
 - `01_manifest_preparation/`: builds the 32,000-row Whisper input manifest for the noisy four-SNR stimulus set.
 - `02_asr_transcription/`: runs deterministic Whisper large-v3 transcription over the manifest rows.
-- `03_keyword_scoring/`: converts raw Whisper text into five-keyword sentence-level KCR scores and keyword-level match decisions.
+- `03_keyword_scoring/`: converts raw Whisper text into five-keyword sentence-level keyword recognition accuracy scores and keyword-level match decisions.
 - `04_scoring_audit/`: audits row counts, design balance, normalization, keyword-slot consistency, and scoring-rule outputs.
 - `05_data_analysis/`: stores analysis inputs, descriptive figures, binomial GLMMs, and talker-level correspondence outputs.
 - `configs/`: fixed Whisper decoding and keyword-scoring configuration.
 - `environments/`: Python and R environment records.
 
-Noisy audio files are stored in the private Hugging Face dataset documented in `../data_registry/huggingface_datasets.md`. Audio paths in this stage are relative to the downloaded dataset root.
+Noisy audio files are stored in the Hugging Face dataset documented in `../data_registry/huggingface_datasets.md`. Audio paths in this stage are relative to the downloaded dataset root.
 
 The numbered folders are the runnable workflow steps. The unnumbered folders provide configuration and environment information.
 
@@ -28,7 +28,7 @@ Manual review of a stratified sample of 800 transcriptions, corresponding to 4,0
 
 The final scoring audit reads the raw transcriptions, sentence-level scored file, and keyword-level match file. It checks all 32,000 utterances and 160,000 keyword slots and writes CSV-only quality-control outputs in `04_scoring_audit/outputs/`. Among correctly scored keywords, 98.3% are exact lexical matches and 1.7% rely on tolerance rules, indicating that scoring is driven overwhelmingly by direct keyword recognition rather than permissive allowances.
 
-Whisper KCR is treated as an ASR-based intelligibility proxy for scalable comparison across the full stimulus set. Its absolute values should not be interpreted as direct behavioural listener scores.
+Whisper keyword recognition accuracy is treated as an ASR-based intelligibility proxy for scalable comparison across the full stimulus set. Its absolute values should not be interpreted as direct behavioural listener scores.
 
 ## Workflow
 
@@ -77,9 +77,9 @@ Whisper KCR is treated as an ASR-based intelligibility proxy for scalable compar
 - `03_keyword_scoring/outputs/whisper_large_v3_keyword_level_matches.csv`: keyword-slot-level match decisions for all 160,000 keyword slots.
 - `04_scoring_audit/outputs/`: scoring audit checks, match-type summaries, and the stratified 800-utterance review sample.
 - `05_data_analysis/descriptive_intelligibility/summaries/`: condition/SNR and condition/speaker/SNR summary CSVs.
-- `05_data_analysis/descriptive_intelligibility/figures/`: descriptive KCR-by-SNR plots and heatmaps.
+- `05_data_analysis/descriptive_intelligibility/figures/`: descriptive keyword recognition accuracy-by-SNR plots and heatmaps.
 - `05_data_analysis/glmm/results/glmm_outputs/`: core GLMM outputs.
 - `05_data_analysis/glmm/results/tables/`: final CSV tables for RQ1 and RQ2a.
-- `05_data_analysis/talker_level_correspondence/`: pooled talker-level summaries and dissertation figure.
+- `05_data_analysis/talker_level_correspondence/`: pooled talker-level summaries and figure.
 
 Repository-facing names use neutral analysis labels such as `keyword_intelligibility`, `keyword_correct_rate`, and `talker_level_correspondence`.

@@ -1,0 +1,11 @@
+Third-party notices for the Fish Audio S2-Pro reproduction path
+
+These Fish Audio Materials are licensed under the Fish Audio Community License, Version 1.0. Copyright © 39 AI, INC.
+All Rights Reserved.
+
+This model is licensed under the Fish Audio Research License, Copyright © 39 AI, INC.
+All Rights Reserved.
+
+Built with Fish Audio.
+
+The study adapts the Fish-Speech text2semantic LoRA helper for Fast-AR-only fine-tuning. The patch applies LoRA to the fast AR acoustic-codec components and leaves the slow AR semantic components frozen. Fish-Speech source and S2-Pro model weights retain their respective upstream licenses, reproduced in `third_party_licenses/`.

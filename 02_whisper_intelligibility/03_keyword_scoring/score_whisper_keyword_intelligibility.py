@@ -50,7 +50,7 @@ def consonant(char: str) -> bool:
 def regular_suffix_forms(word: str) -> set[str]:
     """Return exact plus regular -s/-es/-ed/-ing variants.
 
-    This reproduces the tolerance rule used for the final dissertation scoring.
+    This reproduces the tolerance rule used for the study keyword scoring.
     It is intentionally surface-form based rather than a full lemmatizer: exact
     lexical substitutions, homophones, and arbitrary substrings remain excluded,
     while simple singular/plural and tense/aspect variants are accepted as
@@ -78,7 +78,7 @@ def regular_suffix_forms(word: str) -> set[str]:
 
     # When the target keyword is already inflected, also accept its regular base
     # surface form. This preserves the final singular/plural and tense/aspect
-    # tolerance used by the dissertation scores.
+    # tolerance used by the study scores.
     if word.endswith("ies") and len(word) > 3:
         forms.add(word[:-3] + "y")
     if word.endswith("ied") and len(word) > 3:

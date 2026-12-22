@@ -323,7 +323,7 @@ def draw_condition_points(ax, x_position: float, values: list[float], color: str
     ax.scatter(x_values, values, s=5, color=color, alpha=0.20, linewidths=0)
 
 
-# Draw the dissertation-facing naturalness figure.
+# Draw the naturalness figure.
 def plot_naturalness(
     score_rows: list[dict[str, str]],
     speaker_means: list[dict[str, object]],

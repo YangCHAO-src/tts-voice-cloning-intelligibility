@@ -1,6 +1,6 @@
 # Descriptive STOI Analysis
 
-This folder contains only the dissertation-facing STOI summaries and figure.
+This folder contains only the STOI summaries and figure.
 
 - `analysis_inputs/stoi_scores_4snr.csv`: sentence-level STOI scores produced by `../01_stoi_computation/compute_stoi_scores.py`.
 - `scripts/summarize_and_plot_stoi.py`: regenerates the retained CSV summaries and PNG figure from `analysis_inputs/stoi_scores_4snr.csv`.

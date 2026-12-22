@@ -8,15 +8,12 @@ suppressPackageStartupMessages({
   library(tibble)
 })
 
-# Locate this script so it can be run from any working directory.
 get_script_dir <- function() {
   file_arg <- grep('^--file=', commandArgs(trailingOnly = FALSE), value = TRUE)
   if (length(file_arg) == 0) return(getwd())
   dirname(normalizePath(sub('^--file=', '', file_arg)))
 }
-
-script_dir <- get_script_dir()
-analysis_root <- normalizePath(file.path(script_dir, '..'), mustWork = FALSE)
+analysis_root <- normalizePath(file.path(get_script_dir(), '..'), mustWork = FALSE)
 speaker_summary_file <- file.path(analysis_root, 'summaries', 'summary_by_condition_speaker_snr.csv')
 condition_summary_file <- file.path(analysis_root, 'summaries', 'summary_by_condition_snr.csv')
 plot_dir <- file.path(analysis_root, 'figures')
@@ -24,11 +21,9 @@ output_file <- file.path(plot_dir, 'whisper_large_v3_keyword_intelligibility_des
 
 dir.create(plot_dir, recursive = TRUE, showWarnings = FALSE)
 
-# The SNR factor order follows the experimental design from hardest to easiest.
 snr_levels <- c(-6, -3, 0, 3)
 snr_labels <- c("-6", "-3", "0", "+3")
 
-# Map each condition ID to the compact plotting group shown within each panel.
 condition_groups <- c(
   human_original = "Human",
   xtts_v2_finetune = "Fine-tuned",
@@ -42,7 +37,6 @@ condition_groups <- c(
   elevenlabs_clone = "Clone"
 )
 
-# Use condition-level colors consistently for speaker points, boxplots, and means.
 condition_colors <- c(
   human_original = "#3F3F3F",
   xtts_v2_zeroshot = "#56B4E9",
@@ -56,7 +50,6 @@ condition_colors <- c(
   elevenlabs_clone = "#F0A202"
 )
 
-# Shapes distinguish the larger condition-mean markers.
 condition_shapes <- c(
   human_original = 23,
   xtts_v2_zeroshot = 21,
@@ -70,25 +63,22 @@ condition_shapes <- c(
   elevenlabs_clone = 24
 )
 
-# Each open-source panel includes the human-original reference plus that model's
-# fine-tuned and zero-shot conditions.
 model_specs <- tribble(
   ~model_slug, ~model_title, ~condition_id, ~condition_group,
   "xtts_v2", "XTTS-v2", "human_original", "Human",
-  "xtts_v2", "XTTS-v2", "xtts_v2_finetune", "Fine-tuned",
   "xtts_v2", "XTTS-v2", "xtts_v2_zeroshot", "Zero-shot",
+  "xtts_v2", "XTTS-v2", "xtts_v2_finetune", "Fine-tuned",
   "f5_tts", "F5-TTS", "human_original", "Human",
-  "f5_tts", "F5-TTS", "f5_tts_finetune", "Fine-tuned",
   "f5_tts", "F5-TTS", "f5_tts_zeroshot", "Zero-shot",
+  "f5_tts", "F5-TTS", "f5_tts_finetune", "Fine-tuned",
   "fish_audio", "Fish Audio", "human_original", "Human",
-  "fish_audio", "Fish Audio", "fish_audio_finetune", "Fine-tuned",
   "fish_audio", "Fish Audio", "fish_audio_zeroshot", "Zero-shot",
-  "cosyvoice3", "CosyVoice3", "human_original", "Human",
-  "cosyvoice3", "CosyVoice3", "cosyvoice3_finetune", "Fine-tuned",
-  "cosyvoice3", "CosyVoice3", "cosyvoice3_zeroshot", "Zero-shot"
+  "fish_audio", "Fish Audio", "fish_audio_finetune", "Fine-tuned",
+  "cosyvoice3", "Fun-CosyVoice3", "human_original", "Human",
+  "cosyvoice3", "Fun-CosyVoice3", "cosyvoice3_zeroshot", "Zero-shot",
+  "cosyvoice3", "Fun-CosyVoice3", "cosyvoice3_finetune", "Fine-tuned"
 )
 
-# Speaker-level summaries supply the within-condition point distribution.
 speaker_data <- read_csv(speaker_summary_file, show_col_types = FALSE) %>%
   mutate(
     snr_db = as.integer(snr_db),
@@ -97,7 +87,6 @@ speaker_data <- read_csv(speaker_summary_file, show_col_types = FALSE) %>%
   ) %>%
   filter(!is.na(snr_label), !is.na(condition_group))
 
-# Condition-level summaries supply the larger mean markers.
 condition_means <- read_csv(condition_summary_file, show_col_types = FALSE) %>%
   mutate(
     snr_db = as.integer(snr_db),
@@ -106,7 +95,6 @@ condition_means <- read_csv(condition_summary_file, show_col_types = FALSE) %>%
   ) %>%
   filter(!is.na(snr_label), !is.na(condition_group))
 
-# Shared visual styling keeps the four model panels comparable.
 panel_theme <- theme_bw(base_size = 12.5) +
   theme(
     panel.grid.major.x = element_blank(),
@@ -118,7 +106,6 @@ panel_theme <- theme_bw(base_size = 12.5) +
     plot.margin = margin(4, 5, 4, 5)
   )
 
-# Draw one model panel with human-original, fine-tuned, and zero-shot conditions.
 plot_model_panel <- function(model_slug, model_title, show_y = FALSE, show_x_title = FALSE) {
   model_conditions <- model_specs %>%
     filter(model_slug == !!model_slug) %>%
@@ -139,6 +126,22 @@ plot_model_panel <- function(model_slug, model_title, show_y = FALSE, show_x_tit
       condition_id = factor(condition_id, levels = model_conditions$condition_id),
       condition_group = factor(condition_group, levels = levels(model_conditions$condition_group))
     )
+
+  # Three dodged groups have centers x - .24, x, and x + .24.
+  # Connect each SNR's means in Human -> Zero-shot -> Fine-tuned order.
+  link_data <- mean_plot_data %>%
+    mutate(
+      condition_order = as.integer(condition_group),
+      x = as.numeric(snr_label) + c("Human" = -0.24, "Zero-shot" = 0, "Fine-tuned" = 0.24)[as.character(condition_group)]
+    ) %>%
+    arrange(snr_db, condition_order)
+  stopifnot(nrow(link_data) == 12, all(table(link_data$snr_db) == 3))
+  link_layer <- geom_path(
+    data = link_data,
+    aes(x = x, y = mean_keyword_correct_rate, group = snr_label),
+    inherit.aes = FALSE, color = "#888888", linewidth = 0.85,
+    lineend = "round", show.legend = FALSE
+  )
 
   p <- ggplot(
     speaker_plot_data,
@@ -162,6 +165,7 @@ plot_model_panel <- function(model_slug, model_title, show_y = FALSE, show_x_tit
       stroke = 0,
       show.legend = FALSE
     ) +
+    link_layer +
     geom_point(
       data = mean_plot_data,
       aes(group = condition_id, color = condition_id, shape = condition_id),
@@ -183,10 +187,20 @@ plot_model_panel <- function(model_slug, model_title, show_y = FALSE, show_x_tit
     labs(
       title = model_title,
       x = if (show_x_title) "SNR (dB)" else NULL,
-      y = if (show_y) "Keyword correct rate" else NULL
+      y = if (show_y) "Keyword recognition accuracy" else NULL
     ) +
     coord_cartesian(ylim = c(0, 1), clip = "off") +
     panel_theme
+
+  built_layers <- ggplot_build(p)$data
+  line_points <- built_layers[[3]][order(built_layers[[3]]$x), c("x", "y")]
+  mean_points <- built_layers[[4]][order(built_layers[[4]]$x), c("x", "y")]
+  stopifnot(
+    nrow(line_points) == 12,
+    nrow(mean_points) == 12,
+    max(abs(line_points$x - mean_points$x)) < 1e-10,
+    max(abs(line_points$y - mean_points$y)) < 1e-10
+  )
 
   if (!show_y) {
     p <- p +
@@ -199,16 +213,15 @@ plot_model_panel <- function(model_slug, model_title, show_y = FALSE, show_x_tit
   p
 }
 
-# Build a compact legend as a plot object so patchwork can place it predictably.
 legend_plot <- function() {
-  legend_text_size <- 5.4
+  legend_text_size <- 5.0
   legend_marker_size <- 4.7
 
   condition_key <- tribble(
     ~x, ~y, ~label, ~shape,
     0.18, 0.72, "Human original mean", 23,
-    0.54, 0.72, "Fine-tuned mean", 22,
-    0.18, 0.28, "Zero-shot mean", 21
+    0.54, 0.72, "Zero-shot mean", 21,
+    0.18, 0.28, "Fine-tuned mean", 22
   )
   speaker_key <- tibble(
     x = 0.54,
@@ -256,15 +269,14 @@ legend_plot <- function() {
     )
 }
 
-# Arrange the retained four-panel figure and export it as a PNG.
 top_row <- plot_model_panel("xtts_v2", "XTTS-v2", show_y = TRUE) |
   plot_model_panel("f5_tts", "F5-TTS")
 
 bottom_row <- plot_model_panel("fish_audio", "Fish Audio", show_y = TRUE, show_x_title = TRUE) |
-  plot_model_panel("cosyvoice3", "CosyVoice3", show_x_title = TRUE)
+  plot_model_panel("cosyvoice3", "Fun-CosyVoice3", show_x_title = TRUE)
 
 combined <- (top_row / bottom_row / legend_plot()) +
-  plot_layout(heights = c(1.08, 1.08, 0.32))
+  plot_layout(heights = c(1.08, 1.08, 0.25))
 
 ggsave(output_file, combined, width = 10.8, height = 9.6, dpi = 300)
 message("Wrote ", output_file)

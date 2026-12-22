@@ -1,4 +1,5 @@
 .DS_Store
+._*
 __pycache__/
 *.pyc
 *.pyo
@@ -12,7 +13,7 @@ logs/
 qsub_logs/
 
 # Large generated training artifacts. Final stimuli and selected checkpoints live
-# in the private Hugging Face repositories documented in data_registry/.
+# in the Hugging Face repositories documented in data_registry/.
 /outputs/
 /runs/
 /checkpoints/
@@ -20,10 +21,10 @@ qsub_logs/
 /pretrained_models/
 /local_model_weights/
 
-# Final clean/noisy audio bundles are stored in the private Hugging Face dataset.
+# Final clean/noisy audio bundles are stored in the Hugging Face dataset.
 **/stimuli/*.zip
 
-# Raw audio and model weights are stored in access-controlled external repositories.
+# Raw audio and model weights are stored separately from the source repository.
 *.wav
 *.flac
 *.mp3

@@ -14,6 +14,7 @@ This file is a cross-stage index for source, citation, and license provenance. D
 
 ## License Handling
 
-This repository is a research reproducibility package. It includes project-specific scripts, lightweight manifests, retained CSV outputs, and PNG figures. The access-controlled audio stimuli and model assets used by the package are documented in `data_registry/`.
+The project-authored code is licensed under `LICENSE` (MIT, copyright Yang CHAO), subject to the scope described in `LICENSE_SCOPE.md`.
+The Fish Audio attribution and modification notice is in `NOTICE`; the current Fish-Speech code and S2-Pro weight license texts are in `third_party_licenses/`.
 
-When reusing or redistributing any asset, check the license or access terms for the corresponding upstream corpus, model, software package, or collaborator-provided material. Keep attribution and license notices with any redistributed derived checkpoints, adapters, audio datasets, or analysis package.
+This repository is a research reproducibility package. It includes project-specific scripts, lightweight manifests, retained CSV outputs, and PNG figures. The separately hosted audio stimuli and model assets used by the package are documented in `data_registry/`.

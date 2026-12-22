@@ -1,7 +1,7 @@
 {
   "stage": "06_wavlm_speaker_similarity",
   "metric": {
-    "name": "WavLM target-speaker similarity",
+    "name": "WavLM human-clone speaker similarity",
     "model": "microsoft/wavlm-base-plus-sv",
     "embedding": "512-dimensional x-vector",
     "primary_score": "cosine similarity to same-speaker human-original centroid"
@@ -26,6 +26,6 @@
     "speaker_means": "02_ft_zs_within_model_paired_t_tests/results/speaker_condition_means.csv",
     "results_table": "02_ft_zs_within_model_paired_t_tests/results/similarity_results_table.csv",
     "paired_tests": "02_ft_zs_within_model_paired_t_tests/results/finetuned_vs_zeroshot_paired_ttests_holm.csv",
-    "figure": "02_ft_zs_within_model_paired_t_tests/figures/wavlm_target_speaker_similarity_by_condition.png"
+    "figure": "02_ft_zs_within_model_paired_t_tests/figures/wavlm_human_clone_similarity_by_condition.png"
   }
 }

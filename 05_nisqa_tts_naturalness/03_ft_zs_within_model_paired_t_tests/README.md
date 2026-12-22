@@ -1,6 +1,6 @@
-# FT-ZS Within-Model Paired T-Tests
+# Fine-Tuned Versus Zero-Shot Paired Tests Within Systems
 
-This folder contains the speaker-level NISQA-TTS naturalness comparison used for the dissertation table and figure.
+This folder contains the speaker-level NISQA-TTS naturalness comparison used for the results table and figure.
 
 The analysis averages the 80 sentence-level predicted MOS values within each speaker and condition. Fine-tuned and zero-shot versions of each open-source system are then compared with paired-samples t-tests across the ten speakers, followed by Holm correction across the four systems.
 

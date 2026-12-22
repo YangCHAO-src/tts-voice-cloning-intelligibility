@@ -239,8 +239,6 @@ def prepare_reference_prompt(
     """Create the final ref7_lt30s prompt wav/text files for one speaker."""
     # Materialize the single final reference condition used by both CosyVoice3
     # generation modes.
-    # Only the final generalized reference condition is materialized. Earlier
-    # candidate prompt conditions are intentionally left out of the public export.
     rows = read_csv(model_prompt_csv)
     if not rows:
         raise ValueError(f"No reference prompt rows in {model_prompt_csv}")

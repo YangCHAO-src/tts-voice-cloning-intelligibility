@@ -61,6 +61,10 @@ load_whisper_scored_data <- function(input_file) {
 
 # Write a small data-check file that documents the design read by the GLMM.
 write_data_checks <- function(dat_raw, dat, input_file, output_dir) {
+  input_relpath <- paste(
+    "02_whisper_intelligibility", "05_data_analysis",
+    "analysis_inputs", basename(input_file), sep = "/"
+  )
   data_checks <- tibble::tibble(
     metric = c(
       "input_file",
@@ -74,7 +78,7 @@ write_data_checks <- function(dat_raw, dat, input_file, output_dir) {
       "snr_levels"
     ),
     value = c(
-      input_file,
+      input_relpath,
       as.character(nrow(dat_raw)),
       as.character(nrow(dat)),
       as.character(nlevels(dat$condition_id)),

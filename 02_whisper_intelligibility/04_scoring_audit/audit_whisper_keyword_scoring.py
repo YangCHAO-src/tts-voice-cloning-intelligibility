@@ -2,7 +2,7 @@
 """Audit the final Whisper keyword-scoring outputs.
 
 This script checks the derived transcription and scoring files against the
-design described in the dissertation: 32,000 noisy stimuli, five scored
+study design: 32,000 noisy stimuli, five scored
 keywords per stimulus, four SNRs, ten speech conditions, ten talkers, and 80
 held-out test sentences.
 """

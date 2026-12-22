@@ -1,8 +1,8 @@
 # NISQA-TTS Naturalness
 
-This stage contains the NISQA-TTS predicted-naturalness workflow for the final clean stimuli. NISQA-TTS outputs a predicted mean opinion score (MOS) for each clean utterance. In the dissertation, these scores are used as a synthesis-quality monitoring measure rather than as a direct behavioural naturalness experiment.
+This stage contains the NISQA-TTS predicted-naturalness workflow for the final clean stimuli. NISQA-TTS outputs a predicted mean opinion score (MOS) for each clean utterance. These scores are used as a synthesis-quality monitoring measure rather than as a direct behavioural naturalness experiment.
 
-The retained stage is intentionally narrow: it contains the NISQA-TTS sentence-level scores, the low-score quality-control sample, the speaker-level fine-tuned versus zero-shot paired tests, and the dissertation-facing figure/table outputs.
+The retained stage is intentionally narrow: it contains the NISQA-TTS sentence-level scores, the low-score quality-control sample, the speaker-level fine-tuned versus zero-shot paired tests, and the figure and table outputs.
 
 ## Structure
 
@@ -12,7 +12,7 @@ The retained stage is intentionally narrow: it contains the NISQA-TTS sentence-l
 - `configs/`: fixed NISQA-TTS analysis configuration.
 - `environments/`: software environment notes for running NISQA-TTS and the analysis scripts.
 
-Clean audio files are stored in the private Hugging Face dataset documented in `../data_registry/huggingface_datasets.md`. Paths in the NISQA-TTS CSVs are relative to the downloaded dataset root.
+Clean audio files are stored in the Hugging Face dataset documented in `../data_registry/huggingface_datasets.md`. Paths in the NISQA-TTS CSVs are relative to the downloaded dataset root.
 
 The numbered folders are the runnable workflow steps. The unnumbered folders provide configuration and environment information.
 
@@ -51,6 +51,6 @@ For failure screening, the lowest-scoring 20% of utterances in each open-source 
 - `03_ft_zs_within_model_paired_t_tests/analysis_inputs/nisqa_tts_file_scores.csv`: sentence-level predicted MOS for 8,000 clean stimuli.
 - `02_quality_control/low_nisqa_quality_check_items.csv`: lowest-scoring 20% sample from each open-source cloned condition, with the reported screening outcome.
 - `03_ft_zs_within_model_paired_t_tests/results/speaker_condition_means.csv`: one speaker-level mean per condition and talker.
-- `03_ft_zs_within_model_paired_t_tests/results/naturalness_results_table.csv`: dissertation-facing naturalness table.
+- `03_ft_zs_within_model_paired_t_tests/results/naturalness_results_table.csv`: naturalness results table.
 - `03_ft_zs_within_model_paired_t_tests/results/finetuned_vs_zeroshot_paired_ttests_holm.csv`: paired-samples t-tests with Holm correction across the four open-source systems.
 - `03_ft_zs_within_model_paired_t_tests/figures/nisqa_tts_predicted_naturalness_by_condition.png`: retained naturalness figure.

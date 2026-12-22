@@ -9,14 +9,13 @@ The validation seed belongs to dataset construction. It is separate from the mod
 
 ## Final Reference Conditions
 
-Only the final selected reference conditions are retained in the reader-facing manifests:
+The released manifests contain these selected reference conditions:
 
 - XTTS-v2: final condition `ref10_gcl15_20260601`; 10 reference utterances per speaker, selected as the first 10 rows from the 40-sentence reference pool sorted by sentence ID.
 - F5-TTS: final condition `ref2_concat`; one concatenated prompt per speaker using `L50S03` and `L50S04`.
 - CosyVoice3: final condition `ref7_lt30s`; one concatenated prompt per speaker using `L50S03`, `L50S04`, `L50S07`, `L51S01`, `L52S05`, `L52S08`, and `L53S01`.
 - Fish Audio S2-Pro: final condition `refA`; one concatenated prompt per speaker using `L50S03`, `L50S04`, `L50S07`, and `L51S01`.
 
-Earlier reference candidates from the tuning stage are not included in this export package.
 
 ## Final Model-Specific Training Sets
 

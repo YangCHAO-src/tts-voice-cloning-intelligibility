@@ -16,14 +16,12 @@ manifests to reproduce the sentence split and runtime layouts.
 
 ## Speech-Shaped Noise
 
-The final noisy stimuli use the speech-shaped noise source associated with the
-listening-experiment paradigm described in the following work:
-
-For authorized private reproduction, the exact waveform used in this project is
-included in the private stimuli dataset as `noise/ssn/ssn.wav`. In this GitHub
-package, the mixing script expects that file at
-`<project-root>/data/noise/ssn/ssn.wav` by default or accepts a custom path via
-`--noise-wav`.
+The mixer accepts a local noise file through `--noise-wav` (default path:
+`<project-root>/noise/ssn/ssn.wav`). The waveform is not distributed in this
+source repository. An independently sourced or generated speech-shaped masker
+can be used to rerun the procedure, but it will not reproduce the released
+noisy waveforms sample for sample. The speech-shaped-noise method is documented
+in the following studies:
 
 - Adank, P., & Wang, H. (2026). Voice clones are easier to understand in noise
   than their human originals: The voice cloning intelligibility benefit.

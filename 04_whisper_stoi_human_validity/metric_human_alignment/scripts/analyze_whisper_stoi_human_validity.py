@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Rebuild the Whisper/STOI validity checks against human-listener data.
 
-The analysis is intentionally narrow. It reproduces the dissertation validity
-stage that compares objective intelligibility scores with human-listener keyword
+This analysis compares objective intelligibility scores with human-listener keyword
 correctness for the two shared speech conditions: human originals and
 ElevenLabs clones.
 """
@@ -26,7 +25,7 @@ CONDITION_COLORS = {
     "ElevenLabs clone": "#6B63B6",
 }
 METRIC_LABELS = {
-    "Whisper KCR": "Whisper KCR",
+    "Whisper KCR": "Whisper keyword recognition accuracy",
     "STOI": "STOI",
 }
 
@@ -117,7 +116,7 @@ def summarize_talker_alignment(df: pd.DataFrame) -> pd.DataFrame:
     return table.sort_values(["shared_condition", "objective_metric"])
 
 
-# Summarize same-scale absolute agreement for Whisper and human-listener KCR.
+# Summarize same-scale absolute agreement for Whisper and human-listener keyword accuracy.
 def summarize_whisper_absolute_agreement(path: Path) -> pd.DataFrame:
     df = pd.read_csv(path)
     required = {
@@ -142,15 +141,15 @@ def summarize_whisper_absolute_agreement(path: Path) -> pd.DataFrame:
                 "shared_condition": row["shared_condition"],
                 "n_snr": int(row["n_snr"]),
                 "n_speakers": int(row["n_speakers"]),
-                "human_listener_kcr_reported_in_dissertation": round_or_nan(reported_human),
-                "human_listener_kcr_raw_from_trial_csv": round_or_nan(raw_human),
-                "whisper_glmm_equal_snr_kcr": round_or_nan(whisper),
-                "signed_error_vs_reported_human": round_or_nan(whisper - reported_human),
-                "signed_error_vs_reported_human_pp": round_or_nan(
+                "human_listener_keyword_accuracy_reported": round_or_nan(reported_human),
+                "human_listener_keyword_accuracy_from_trials": round_or_nan(raw_human),
+                "whisper_glmm_equal_snr_keyword_accuracy": round_or_nan(whisper),
+                "signed_difference_vs_reported_human": round_or_nan(whisper - reported_human),
+                "signed_difference_vs_reported_human_percent": round_or_nan(
                     100.0 * (whisper - reported_human), digits=3
                 ),
-                "signed_error_vs_raw_human": round_or_nan(whisper - raw_human),
-                "signed_error_vs_raw_human_pp": round_or_nan(
+                "signed_difference_vs_raw_human": round_or_nan(whisper - raw_human),
+                "signed_difference_vs_raw_human_percent": round_or_nan(
                     100.0 * (whisper - raw_human), digits=3
                 ),
             }
@@ -191,7 +190,7 @@ def label_points(ax: plt.Axes, group: pd.DataFrame, condition: str, metric: str)
         )
 
 
-# Draw the dissertation-facing talker-level alignment figure.
+# Draw the talker-level alignment figure.
 def plot_talker_alignment(df: pd.DataFrame, summary: pd.DataFrame, out_path: Path) -> None:
     fig, axes = plt.subplots(2, 2, figsize=(11.2, 8.4))
 
@@ -227,7 +226,7 @@ def plot_talker_alignment(df: pd.DataFrame, summary: pd.DataFrame, out_path: Pat
             label_points(ax, group, condition, metric)
 
             ax.set_title(f"{condition}: {METRIC_LABELS[metric]}", fontsize=12, pad=8)
-            ax.set_xlabel("Human-listener KCR")
+            ax.set_xlabel("Human-listener keyword recognition accuracy")
             ax.set_ylabel("Objective score")
             ax.grid(True, color="#E6E6E6", linewidth=0.8)
             ax.text(
@@ -290,7 +289,7 @@ def main() -> None:
         "--whisper-absolute-input",
         type=Path,
         default=stage_root / "metric_human_alignment" / "analysis_inputs" / "whisper_absolute_agreement_summary_inputs.csv",
-        help="Condition-level Whisper and human-listener KCR values for the absolute-agreement check.",
+        help="Condition-level Whisper and human-listener keyword recognition accuracy values for the absolute-agreement check.",
     )
     parser.add_argument(
         "--results-dir",
@@ -311,7 +310,9 @@ def main() -> None:
     absolute_table = summarize_whisper_absolute_agreement(args.whisper_absolute_input)
 
     args.results_dir.mkdir(parents=True, exist_ok=True)
-    alignment_table.to_csv(
+    alignment_table.assign(
+        objective_metric=alignment_table["objective_metric"].astype(str).map(METRIC_LABELS)
+    ).to_csv(
         args.results_dir / "talker_level_alignment_table.csv", index=False
     )
     absolute_table.to_csv(

@@ -1,6 +1,6 @@
 # STOI Intelligibility
 
-This stage contains the Short-Time Objective Intelligibility (STOI) analysis for the final speech-shaped-noise stimuli. STOI is used here as a descriptive objective intelligibility benchmark on the four SNRs reported in the dissertation.
+This stage contains the Short-Time Objective Intelligibility (STOI) analysis for the final speech-shaped-noise stimuli. STOI is used here as a descriptive objective intelligibility benchmark on the four SNRs used in the study.
 
 The retained stage is intentionally narrow: it contains the sentence-level STOI scores, the condition-by-SNR summaries, the SNR range table, and the retained PNG figure.
 
@@ -11,7 +11,7 @@ The retained stage is intentionally narrow: it contains the sentence-level STOI 
 - `configs/`: fixed STOI computation and analysis configuration.
 - `environments/`: software environment notes for STOI computation and plotting.
 
-Clean and noisy audio files are stored in the private Hugging Face dataset documented in `../data_registry/huggingface_datasets.md`. Paths in the STOI CSVs are relative to the downloaded dataset root.
+Clean and noisy audio files are stored in the Hugging Face dataset documented in `../data_registry/huggingface_datasets.md`. Paths in the STOI CSVs are relative to the downloaded dataset root.
 
 The numbered folders are the runnable workflow steps. The unnumbered folders provide configuration and environment information.
 
@@ -19,7 +19,7 @@ The numbered folders are the runnable workflow steps. The unnumbered folders pro
 
 STOI is computed between a clean reference signal and a degraded signal; higher values indicate greater predicted intelligibility. Each noisy stimulus is compared with the clean no-noise version from the same speech condition, speaker, and sentence.
 
-The retained analysis uses classical STOI (`extended=False`) at a target sampling rate of 22,050 Hz. The dissertation reports STOI descriptively across the same four SSN SNRs used for the Whisper intelligibility analysis: `-6`, `-3`, `0`, and `+3` dB. The SNR range table reports the highest condition mean minus the lowest condition mean within each SNR.
+The retained analysis uses classical STOI (`extended=False`) at a target sampling rate of 22,050 Hz. STOI is reported descriptively across the same four SSN SNRs used for the Whisper intelligibility analysis: `-6`, `-3`, `0`, and `+3` dB. The SNR range table reports the highest condition mean minus the lowest condition mean within each SNR.
 
 ## Workflow
 

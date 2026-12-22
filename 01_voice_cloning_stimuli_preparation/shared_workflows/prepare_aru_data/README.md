@@ -4,10 +4,14 @@ These shared utilities support the licensed ARU source audio used before any
 model-specific cloning or fine-tuning step.
 
 - `preprocess_aru_audio_for_cloning.py`: preprocesses the licensed official ARU
-  wav files into a separate clean corpus, preserving original filenames while
-  converting audio to mono, 22.05 kHz, 70 dB SPL-equivalent RMS, and PCM16 WAV.
-  It writes `preprocessing_manifest.csv` as a light QC log for newly processed
-  wavs; the actual train/validation/reference/test split is handled by the
+  WAV files into a separate clean corpus with the same filenames. It averages
+  channels to mono, resamples to 22.05 kHz with SoXR HQ, scales whole-waveform
+  RMS to `10**((70-94)/20) = 0.0630957` (-24 dBFS RMS) by default, applies
+  peak protection if needed, and writes PCM16 WAVs. The numbers 70 and 94
+  determine digital gain; the script does not apply acoustic calibration.
+  It writes `preprocessing_manifest.csv` for all output files, including files
+  reused during a resumed run, and reports levels measured from the saved
+  PCM16 files. The train/validation/reference/test split is handled by the
   global ARU manifests and model-specific runtime files.
 - `validate_global_aru_data_manifests.py`: checks the committed
   `global_aru_data_manifests/` files, including the ten-speaker split counts,

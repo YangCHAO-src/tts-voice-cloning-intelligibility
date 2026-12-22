@@ -1,8 +1,8 @@
 Effect,Chi-square,df,p
-TTS model,598.61,3,<.001
-Cloning regime,3.86,1,.049
+Voice-cloning system,598.61,3,<.001
+Cloning strategy,3.86,1,.049
 SNR,26351.97,3,<.001
-TTS model x cloning regime,84.18,3,<.001
-TTS model x SNR,171.20,9,<.001
-Cloning regime x SNR,7.17,3,.067
-TTS model x cloning regime x SNR,24.23,9,.004
+Voice-cloning system x cloning strategy,84.18,3,<.001
+Voice-cloning system x SNR,171.20,9,<.001
+Cloning strategy x SNR,7.17,3,.067
+Voice-cloning system x cloning strategy x SNR,24.23,9,.004

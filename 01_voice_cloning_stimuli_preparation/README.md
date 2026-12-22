@@ -28,7 +28,7 @@ Downstream intelligibility, validity, naturalness, similarity, and statistical a
 
 ## Environment Setup
 
-Use the files in `environments/` to create separate environments for each TTS model and for the shared audio preprocessing/noise-mixing scripts. These files are templates rather than exact lockfiles, because CUDA, PyTorch, and upstream TTS package compatibility can differ across local machines and clusters.
+Use the files in `environments/` to create separate environments for each voice-cloning system and for the shared audio preprocessing/noise-mixing scripts. These files are templates rather than exact lockfiles, because CUDA, PyTorch, and upstream TTS package compatibility can differ across local machines and clusters.
 
 ## Final Experimental Design
 
@@ -44,16 +44,22 @@ Fish-Speech/Hydra LoRA YAML required by its training script in `models/fish_audi
 
 ## Audio Level Conventions
 
-Two SPL-equivalent targets appear in the pipeline because they belong to
-different stages. The licensed ARU source wavs are preprocessed to 70 dB
-SPL-equivalent before reference construction and fine-tuning. The generated
-clean test80 stimuli are later standardized to approximately 65 dB
-SPL-equivalent before SSN mixing, and the final noisy stimuli are also scaled
-to the same 65 dB convention.
+The scripts measure RMS over each complete digital waveform, including silence.
+At their default settings, pre-cloning ARU files target
+`10**((70-94)/20) = 0.0630957` RMS (-24 dBFS RMS). Local TTS clean test80
+files target `2e-5*10**(65/20) = 0.0355656` RMS (-28.9794 dBFS RMS).
+Human-original test80 clean files and complete speech-plus-noise mixtures
+target `10**((65-94)/20) = 0.0354813` RMS (-29 dBFS RMS). Peak protection
+and PCM16 quantisation can change saved-file levels. For ElevenLabs clean
+WAVs, the mixer resamples as needed, removes DC by default, and measures
+the resulting speech RMS when setting the noise level. These settings act on
+dimensionless WAV samples; acoustic playback calibration is outside this
+pipeline. See `shared_workflows/postprocess_and_mix_ssn/README.md` and
+`docs/audio_preprocessing_validation.md`.
 
 ## Manifest Organization
 
-`global_aru_data_manifests/` is the global ARU corpus and sentence-split index. Its main file, `aru_audio_library_manifest.csv`, records the final split and a portable relative audio path for each of the 7,200 ARU source recordings. This folder is retained as corpus provenance and the shared split source, not as a model-specific runtime folder.
+`global_aru_data_manifests/` is the global ARU corpus and sentence-split index. Its main file, `aru_audio_library_manifest.csv`, records the final split and a portable relative audio path for each of the 7,200 ARU source recordings. This folder provides corpus provenance and the shared split source for the model-specific runtime manifests.
 
 Each model package is self-contained, and the model manifests are speaker-first. For example:
 
@@ -65,7 +71,7 @@ models/f5_tts/manifests/ID01/
   test/
 ```
 
-The `models/<model>/manifests/` folders contain only the final model-runtime inputs for that model and speaker. We do not keep a separate reader-summary layer: the README files explain the counts, while the CSV/text files are the files needed for reruns.
+The `models/<model>/manifests/` folders contain the model-runtime inputs for each model and speaker. The README files explain the counts; the CSV/text files supply the inputs needed for reruns.
 
 These manifests are not bundled audio datasets. The repository records the split decisions, sentence IDs, text, model-specific runtime metadata, and relative/path templates, but the ARU source wav files must be obtained or staged separately according to the dataset license. In the reproduction pipeline, the global ARU manifest plus a user-provided ARU audio root are used by the model preparation scripts to materialize the actual runtime data layout expected by each model. After that materialization step, the model-specific manifest files become the train/validation/reference/test inputs consumed by the training and generation scripts.
 
@@ -78,13 +84,14 @@ Fish Audio S2-Pro 576.
 
 The full ARU Speech Corpus source audio is not redistributed wholesale in this repository. Reproduction of data preparation and fine-tuning should use the official ARU dataset source together with the manifests in this stage folder.
 
-The released clean and noisy test80 stimuli are stored as a separate private
+The released clean and noisy test80 stimuli are stored as a separate
 Hugging Face dataset: [`yang-chao/tts-intelligibility-stimuli`](https://huggingface.co/datasets/yang-chao/tts-intelligibility-stimuli).
-That dataset also includes the exact SSN waveform at `noise/ssn/ssn.wav` for
-authorized private reproduction of the final noise-mixing step.
+The noise waveform itself is not stored in this source repository. The mixer
+accepts a locally supplied waveform through `--noise-wav`. Reproducing the
+exact mixed waveforms requires the original masker from an authorized source.
 
 The selected speaker-specific fine-tuned checkpoints and adapters are stored in
-the private Hugging Face model repository
+the Hugging Face model repository
 [`yang-chao/tts-speaker-specific-fine-tuning`](https://huggingface.co/yang-chao/tts-speaker-specific-fine-tuning).
 Those files are used when reproducing the fine-tuned test80 generation without
 rerunning all speaker-specific fine-tuning jobs.
@@ -104,7 +111,7 @@ For the human-original test80 condition and its noise-mixed versions, include on
 5. Use the model-specific files under `models/<model>/`.
 6. Generate zero-shot test80 audio with the model-level generation script using `--mode zeroshot`.
 7. Run fine-tuning data preparation/training scripts, then generate the fine-tuned test80 audio with the same model-level generation script using `--mode finetuned`.
-8. Post-process generated clean audio with `shared_workflows/postprocess_and_mix_ssn/preprocess_cloned_for_noise.py`.
-9. Mix clean stimuli with SSN using `shared_workflows/postprocess_and_mix_ssn/ssn_mixing/mix_all_conditions_with_ssn.py`.
+8. Prepare the eight local TTS clean conditions with `shared_workflows/postprocess_and_mix_ssn/preprocess_clean_speech_for_noise.py --profile local-tts` and the selected human test80 files with `--profile historical-human`. `preprocess_cloned_for_noise.py` invokes the same processor, whose default profile is `local-tts`. Use the supplied ElevenLabs clean files as inputs to the mixing step.
+9. Validate the ten clean-condition roots with `shared_workflows/postprocess_and_mix_ssn/ssn_mixing/mix_all_conditions_with_ssn.py --validate-only` before any deliberate mixing run.
 
-Job-submission scripts from the original run environment are not required for reproduction and are not treated as primary source files here. Their final parameters have been moved into the model-specific files under `models/<model>/configs/` and `models/<model>/README.md`.
+Model-specific parameters and run instructions are documented in `models/<model>/configs/` and `models/<model>/README.md`.

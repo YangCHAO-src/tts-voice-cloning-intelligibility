@@ -2,7 +2,7 @@
 
 ## Environment
 
-Use `../../environments/f5_tts_environment.yml` for F5-TTS zero-shot generation, fine-tuning, and test80 generation. The file is a reproduction template; pin exact package versions after validating the target CUDA/PyTorch setup.
+Use `../../environments/f5_tts_environment.yml` for F5-TTS zero-shot generation, fine-tuning, and test80 generation. The environment file lists the packages used for this workflow.
 
 Final zero-shot condition: `zeroshot_seed666`.
 
@@ -87,4 +87,4 @@ against your own ARU audio root when F5 requires absolute `audio_file|text` rows
 
 ## Citation Notes
 
-Model/checkpoint provenance and dissertation citation notes are documented in `../../docs/model_sources_and_citations.md`.
+Model/checkpoint provenance and citation notes are documented in `../../docs/model_sources_and_citations.md`.

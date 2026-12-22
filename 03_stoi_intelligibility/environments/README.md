@@ -9,5 +9,4 @@ Core packages:
 - `pystoi` for classical STOI computation
 - `numpy` and `scipy` for waveform handling and resampling
 - `matplotlib` for the retained descriptive plot
-- `huggingface_hub` for downloading the private stimuli dataset when
-  needed
+- `huggingface_hub` for downloading the stimuli dataset when needed

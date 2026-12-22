@@ -1,0 +1,12 @@
+{
+  "human_original": "clean/human_original",
+  "xtts_v2_zeroshot": "clean/xtts_v2_zeroshot",
+  "xtts_v2_finetune": "clean/xtts_v2_finetune",
+  "f5_tts_zeroshot": "clean/f5_tts_zeroshot",
+  "f5_tts_finetune": "clean/f5_tts_finetune",
+  "fish_audio_zeroshot": "clean/fish_audio_zeroshot",
+  "fish_audio_finetune": "clean/fish_audio_finetune",
+  "cosyvoice3_zeroshot": "clean/cosyvoice3_zeroshot",
+  "cosyvoice3_finetune": "clean/cosyvoice3_finetune",
+  "elevenlabs_clone": "clean/elevenlabs_clone"
+}

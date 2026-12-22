@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
 """Generate F5-TTS test80 audio for zero-shot or fine-tuned conditions.
 
-This is the single F5-TTS generation entrypoint for the public export. It
-matches the XTTS-v2 organization: zero-shot and fine-tuned generation use the
+Zero-shot and fine-tuned generation use the
 same held-out test80 sentence manifest and the same final ``ref2_concat``
-speaker prompt, and differ only in the checkpoint/adaptation regime.
+speaker prompt, and differ only in the checkpoint or adaptation strategy.
 
 Required inputs:
 - a speaker-specific test80 manifest from ``models/f5_tts/manifests`` or from a
@@ -251,7 +250,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--speed", type=float, default=1.0)
     parser.add_argument("--seed", type=int, default=666)
     parser.set_defaults(remove_silence=True)
-    # The dissertation stimuli used F5's silence-removal behavior. A reverse
+    # The study stimuli used F5's silence-removal behavior. A reverse
     # switch is provided for audit runs without changing the default condition.
     parser.add_argument("--remove-silence", dest="remove_silence", action="store_true")
     parser.add_argument("--keep-silence", dest="remove_silence", action="store_false")

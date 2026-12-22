@@ -1,5 +1,5 @@
-Model,Contrast,Zero-shot EMM (prob.),Fine-tuning EMM (prob.),Difference,95% CI,Holm p,Result
-CosyVoice3,Fine-tuning vs zero-shot,0.792,0.767,-2.5 pp,"[-3.4, -1.7 pp]",<.001,fine-tuning lower
-F5-TTS,Fine-tuning vs zero-shot,0.732,0.732,+0.0 pp,"[-0.8, +0.9 pp]",.964,n.s.
-Fish Audio,Fine-tuning vs zero-shot,0.712,0.697,-1.5 pp,"[-2.3, -0.7 pp]",<.001,fine-tuning lower
-XTTS-v2,Fine-tuning vs zero-shot,0.726,0.752,+2.6 pp,"[+1.7, +3.4 pp]",<.001,fine-tuning higher
+Voice-cloning system,Contrast,Zero-shot EMM (prob.),Fine-tuning EMM (prob.),Difference,95% CI,Holm p,Result
+Fun-CosyVoice3,Fine-tuning vs zero-shot,0.792,0.767,-2.5%,"[-3.4%, -1.7%]",<.001,fine-tuning lower
+F5-TTS,Fine-tuning vs zero-shot,0.732,0.732,+0.0%,"[-0.8%, +0.9%]",.964,n.s.
+Fish Audio,Fine-tuning vs zero-shot,0.712,0.697,-1.5%,"[-2.3%, -0.7%]",<.001,fine-tuning lower
+XTTS-v2,Fine-tuning vs zero-shot,0.726,0.752,+2.6%,"[+1.7%, +3.4%]",<.001,fine-tuning higher

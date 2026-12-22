@@ -79,4 +79,4 @@ These manifests are not bundled audio datasets. They record the final split deci
 
 ## Citation Notes
 
-Model/checkpoint provenance and dissertation citation notes are documented in `../../docs/model_sources_and_citations.md`.
+Model/checkpoint provenance and citation notes are documented in `../../docs/model_sources_and_citations.md`.

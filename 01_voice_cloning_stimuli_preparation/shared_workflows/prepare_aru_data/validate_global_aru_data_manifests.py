@@ -199,7 +199,6 @@ def validate_audio_root(audio_root: Path, rows: list[dict[str, str]], issues: li
 
 def write_csv(path: Path, rows: list[dict[str, str]], fieldnames: list[str]) -> None:
     """Write validation issues to CSV."""
-    # Only write report files when the user requests a report directory.
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=fieldnames)

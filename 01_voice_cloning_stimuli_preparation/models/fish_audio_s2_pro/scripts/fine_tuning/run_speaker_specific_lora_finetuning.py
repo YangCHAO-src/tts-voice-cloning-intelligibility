@@ -253,7 +253,7 @@ def install_fast_ar_lora_patch(
     shutil.copy2(lora_yaml, lora_config_dest)
 
     # Guard against accidentally adapting the slow AR layers, which would no
-    # longer match the selected dissertation condition.
+    # longer match the selected Fast-AR LoRA condition.
     patched_text = lora_py.read_text(encoding="utf-8")
     if 'hasattr(model, "fast_layers")' not in patched_text:
         raise RuntimeError("Fast-AR LoRA patch validation failed: fast_layers block is missing.")
@@ -450,7 +450,7 @@ def merge_lora_checkpoint(
 def load_tensorboard_scalars(run_root: Path) -> list[dict[str, object]]:
     """Load scalar points from the newest TensorBoard event directory."""
     # Read raw scalar events from the Fish-Speech Lightning logs before reducing
-    # them to the loss-only tables and plots used in the dissertation.
+    # them to the training-loss tables and plots.
     try:
         from tensorboard.backend.event_processing.event_accumulator import EventAccumulator
     except ImportError as exc:
@@ -573,7 +573,7 @@ def write_csv(path: Path, rows: list[dict[str, object]], fieldnames: list[str]) 
 
 
 def plot_loss_only(path: Path, loss_rows: list[dict[str, object]], speaker: str) -> None:
-    """Create the dissertation-style loss-only Fish training plot."""
+    """Create the Fish training and validation loss plot."""
     # Plot only training and validation loss so the figure remains comparable to
     # the other TTS model diagnostics.
     try:
@@ -623,7 +623,6 @@ def plot_loss_only(path: Path, loss_rows: list[dict[str, object]], speaker: str)
     fig.tight_layout()
     path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(path, dpi=180)
-    fig.savefig(path.with_suffix(".pdf"))
     plt.close(fig)
 
 

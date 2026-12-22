@@ -59,7 +59,7 @@ Fine-tuning settings:
 - `scripts/generate_fish_test80_audio.py`: test80 generation script used by both Fish Audio S2-Pro conditions.
 - `scripts/fine_tuning/prepare_fish_finetuning_data.py`: converts exported manifests plus a user-supplied ARU audio root into Fish wav/lab runtime files.
 - `scripts/fine_tuning/run_speaker_specific_lora_finetuning.py`: builds Fish proto datasets, applies the Fast-AR-only LoRA patch, runs speaker-specific LoRA fine-tuning, writes loss diagnostics, and merges the selected LoRA checkpoint.
-- `scripts/fine_tuning/fast_ar_lora_patch.py`: internal patch module copied into the upstream Fish-Speech checkout by the fine-tuning script; it is not a standalone entry point.
+- `scripts/fine_tuning/fast_ar_lora_patch.py`: LoRA patch module installed into Fish-Speech by the fine-tuning script.
 
 ## Script Relationships
 
@@ -91,4 +91,6 @@ These manifests are not bundled audio datasets. They record the final split deci
 
 ## Citation Notes
 
-Model/checkpoint provenance and dissertation citation notes are documented in `../../docs/model_sources_and_citations.md`.
+Model/checkpoint provenance and citation notes are documented in `../../docs/model_sources_and_citations.md`.
+
+Built with Fish Audio. Fish-Speech source and S2-Pro weights retain their respective upstream licenses. See the repository `NOTICE`, `third_party_licenses/`, and `LICENSE_SCOPE.md` for attribution, license scope, and the Fast-AR LoRA modification.

@@ -1,17 +1,19 @@
 #!/usr/bin/env python3
 """Preprocess licensed ARU source wavs before voice cloning.
 
-This is the shared pre-cloning audio step used before zero-shot reference
-selection and speaker-specific fine-tuning. It mirrors the original local
-``preprocess_aru.py`` workflow, but makes all paths configurable for a public
-repository.
+This shared pre-cloning step prepares audio for zero-shot reference selection
+and speaker-specific fine-tuning. Source and output roots are supplied on the
+command line.
 
 The script leaves the official ARU corpus untouched and writes a separate
 preprocessed corpus:
 
 - mono audio;
 - 22,050 Hz sampling rate;
-- 70 dB SPL-equivalent RMS using the convention where RMS 1.0 is 94 dB SPL;
+- whole-waveform RMS target 10**((70 - 94)/20) = 0.0630957 (-24 dBFS RMS)
+  at the default settings. The values 70 and 94 determine digital gain;
+  acoustic calibration is not applied. Peak protection can leave an output
+  below the requested RMS target;
 - 16-bit PCM WAV.
 
 After this step, run ``materialize_aru_audio_library.py`` to arrange the
@@ -48,10 +50,20 @@ MANIFEST_FIELDNAMES = [
     "final_dB_spl_equiv",
     "peak_after_gain",
     "clipping_avoided_by_rescale",
+    "requested_target_rms",
+    "requested_target_rms_dbfs",
+    "rms_gain_requested",
+    "peak_before_protection",
+    "peak_after_protection",
+    "actual_effective_gain",
+    "saved_file_rms_dbfs",
+    "target_error_db",
+    "peak_protection_applied",
+    "processing_status",
 ]
 
 
-# Parse user-supplied corpus paths and normalization settings.
+# Read the input/output roots and the two numerical settings used for target RMS.
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -72,31 +84,31 @@ def parse_args() -> argparse.Namespace:
         "--spl-ref-db",
         type=float,
         default=DEFAULT_SPL_REF_DB,
-        help="SPL-equivalent value assigned to RMS 1.0.",
+        help="Numerical dB offset assigned to digital RMS 1.0; default 94.",
     )
     parser.add_argument("--pattern", default="*.wav", help="Recursive file pattern to process.")
     parser.add_argument("--overwrite", action="store_true")
     return parser.parse_args()
 
 
-# Return the root-mean-square amplitude of a signal.
+# Use the whole waveform, including silence, when measuring digital RMS amplitude.
 def rms(audio: np.ndarray) -> float:
     return float(np.sqrt(np.mean(np.square(audio)))) if audio.size else 0.0
 
 
-# Convert digital RMS to the SPL-equivalent convention used for ARU preprocessing.
+# Calculate 20*log10(digital RMS) + spl_ref_db; return -inf for invalid or zero RMS.
 def db_spl_of_rms(value_rms: float, spl_ref_db: float) -> float:
     if value_rms <= 0.0 or not math.isfinite(value_rms):
         return float("-inf")
     return 20.0 * math.log10(value_rms) + spl_ref_db
 
 
-# Convert the target SPL-equivalent value back to the corresponding digital RMS.
+# Calculate target RMS as 10**((target_spl - spl_ref_db)/20).
 def target_rms_for_spl(target_spl: float, spl_ref_db: float) -> float:
     return 10.0 ** ((target_spl - spl_ref_db) / 20.0)
 
 
-# Read one wav file as mono float64 audio while retaining the original channel count.
+# Average source channels and retain the input channel count for the QC manifest.
 def load_mono(path: Path) -> tuple[np.ndarray, int, int]:
     audio, sample_rate = sf.read(str(path), always_2d=True, dtype="float64")
     original_channels = int(audio.shape[1])
@@ -104,14 +116,14 @@ def load_mono(path: Path) -> tuple[np.ndarray, int, int]:
     return mono, int(sample_rate), original_channels
 
 
-# Resample audio only when the source sample rate differs from the requested target.
+# Resample with SoXR HQ when the source and target rates differ.
 def resample_to(audio: np.ndarray, original_sr: int, target_sr: int) -> np.ndarray:
     if original_sr == target_sr:
         return audio
     return soxr.resample(audio, original_sr, target_sr, quality="HQ").astype(np.float64, copy=False)
 
 
-# Scale audio to the target RMS and return both the scaled audio and applied gain.
+# Leave near-silent signals unscaled to avoid an unstable gain estimate.
 def normalize_to_target_rms(audio: np.ndarray, target_rms: float) -> tuple[np.ndarray, float]:
     current_rms = rms(audio)
     if current_rms <= 1e-10:
@@ -120,15 +132,16 @@ def normalize_to_target_rms(audio: np.ndarray, target_rms: float) -> tuple[np.nd
     return audio * gain, gain
 
 
-# Avoid hard clipping after RMS normalization and record whether this was needed.
+# Return the pre-protection peak so the manifest can record the applied change.
 def avoid_clipping(audio: np.ndarray) -> tuple[np.ndarray, bool, float]:
+    """Protect PCM16 output; a protected file may fall below the RMS target."""
     peak = float(np.max(np.abs(audio))) if audio.size else 0.0
     if peak > 1.0:
         return audio / peak, True, peak
     return audio, False, peak
 
 
-# Preprocess one source wav and return a compact QC row for the output manifest.
+# Convert one source WAV, then measure both the scaled array and the saved PCM16 file.
 def process_file(
     input_path: Path,
     output_path: Path,
@@ -137,17 +150,29 @@ def process_file(
     spl_ref_db: float,
 ) -> dict[str, object]:
     audio, original_sr, original_channels = load_mono(input_path)
+    if not np.all(np.isfinite(audio)):
+        raise ValueError(f"Non-finite input samples: {input_path}")
+    if not audio.size:
+        raise ValueError(f"Empty input WAV: {input_path}")
     original_rms = rms(audio)
     original_spl = db_spl_of_rms(original_rms, spl_ref_db)
 
     audio = resample_to(audio, original_sr, target_sr)
-    audio, gain = normalize_to_target_rms(audio, target_rms_for_spl(target_spl, spl_ref_db))
+    target_rms = target_rms_for_spl(target_spl, spl_ref_db)
+    input_rms_after_resampling = rms(audio)
+    audio, gain = normalize_to_target_rms(audio, target_rms)
     audio, clipped, peak_after_gain = avoid_clipping(audio)
+    final_peak = float(np.max(np.abs(audio))) if audio.size else 0.0
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
     sf.write(str(output_path), audio, target_sr, subtype="PCM_16")
 
     final_rms = rms(audio)
+    # Downstream scripts read the quantised WAV, so QC uses its saved samples.
+    saved, _ = sf.read(str(output_path), dtype="float64")
+    saved_rms = rms(saved)
+    saved_dbfs = 20.0 * math.log10(saved_rms) if saved_rms > 0 else float("-inf")
+    target_dbfs = 20.0 * math.log10(target_rms)
     return {
         "input_path": str(input_path),
         "output_path": str(output_path),
@@ -161,10 +186,20 @@ def process_file(
         "final_dB_spl_equiv": db_spl_of_rms(final_rms, spl_ref_db),
         "peak_after_gain": peak_after_gain,
         "clipping_avoided_by_rescale": clipped,
+        "requested_target_rms": target_rms,
+        "requested_target_rms_dbfs": target_dbfs,
+        "rms_gain_requested": gain,
+        "peak_before_protection": peak_after_gain,
+        "peak_after_protection": final_peak,
+        "actual_effective_gain": final_rms / input_rms_after_resampling if input_rms_after_resampling > 0 else 0.0,
+        "saved_file_rms_dbfs": saved_dbfs,
+        "target_error_db": saved_dbfs - target_dbfs,
+        "peak_protection_applied": clipped,
+        "processing_status": "near_silence_unscaled" if input_rms_after_resampling <= 1e-10 else "processed",
     }
 
 
-# Write one manifest row per newly processed wav.
+# Write a complete, stable-column manifest for processed and reused files.
 def write_manifest(path: Path, rows: list[dict[str, object]]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", newline="", encoding="utf-8") as handle:
@@ -173,14 +208,41 @@ def write_manifest(path: Path, rows: list[dict[str, object]]) -> None:
         writer.writerows(rows)
 
 
-# Run the shared ARU pre-cloning preprocessing over all matching wav files.
+# Read saved QC fields when a run resumes with existing output WAVs.
+def read_prior_manifest(path: Path) -> dict[str, dict[str, str]]:
+    if not path.exists():
+        return {}
+    with path.open(newline="", encoding="utf-8-sig") as handle:
+        return {row["relative_path"]: row for row in csv.DictReader(handle)}
+
+
+# Recheck the saved WAV level when reusing a file without changing its samples.
+def reused_row(input_path: Path, output_path: Path, relative_path: Path,
+               prior: dict[str, str], target_rms: float) -> dict[str, object]:
+    saved, sample_rate = sf.read(str(output_path), dtype="float64")
+    saved_rms = rms(saved)
+    saved_dbfs = 20.0 * math.log10(saved_rms) if saved_rms > 0 else float("-inf")
+    row: dict[str, object] = {field: prior.get(field, "") for field in MANIFEST_FIELDNAMES}
+    row.update({
+        "relative_path": str(relative_path), "input_path": str(input_path),
+        "output_path": str(output_path), "target_sample_rate": sample_rate,
+        "requested_target_rms": target_rms,
+        "requested_target_rms_dbfs": 20.0 * math.log10(target_rms),
+        "saved_file_rms_dbfs": saved_dbfs,
+        "target_error_db": saved_dbfs - 20.0 * math.log10(target_rms),
+        "processing_status": "reused" if prior else "reused_without_prior_manifest",
+    })
+    return row
+
+
+# Process files under a separate output root and keep a marker until the batch completes.
 def main() -> None:
     args = parse_args()
     input_root = args.input_root.expanduser().resolve()
     output_root = args.output_root.expanduser().resolve()
 
-    if input_root == output_root:
-        raise SystemExit("[ERROR] --output-root must differ from --input-root.")
+    if output_root == input_root or input_root in output_root.parents:
+        raise SystemExit("[ERROR] --output-root must be outside --input-root.")
     if not input_root.exists():
         raise SystemExit(f"[ERROR] Input root does not exist: {input_root}")
 
@@ -191,10 +253,16 @@ def main() -> None:
     print(f"Input root    : {input_root}")
     print(f"Output root   : {output_root}")
     print(f"Target SR     : {args.target_sr} Hz")
-    print(f"Target SPL    : {args.target_spl} dB, RMS 1.0 = {args.spl_ref_db} dB SPL")
+    print(f"Digital RMS settings: target={args.target_spl} dB, offset={args.spl_ref_db} dB")
+    print(f"Target digital RMS: {target_rms_for_spl(args.target_spl, args.spl_ref_db):.12g}")
     print(f"Files found   : {len(wav_paths)}")
 
     rows: list[dict[str, object]] = []
+    manifest_path = output_root / "preprocessing_manifest.csv"
+    prior_rows = read_prior_manifest(manifest_path)
+    output_root.mkdir(parents=True, exist_ok=True)
+    incomplete_marker = output_root / "RUN_INCOMPLETE"
+    incomplete_marker.write_text("Preprocessing has not completed; do not treat this directory as a complete run.\n", encoding="utf-8")
     skipped = 0
     for index, input_path in enumerate(wav_paths, start=1):
         relative_path = input_path.relative_to(input_root)
@@ -202,6 +270,9 @@ def main() -> None:
 
         if output_path.exists() and not args.overwrite:
             skipped += 1
+            rows.append(reused_row(input_path, output_path, relative_path,
+                                   prior_rows.get(str(relative_path), {}),
+                                   target_rms_for_spl(args.target_spl, args.spl_ref_db)))
             continue
 
         row = process_file(input_path, output_path, args.target_sr, args.target_spl, args.spl_ref_db)
@@ -212,14 +283,14 @@ def main() -> None:
             print(f"Processed {index}/{len(wav_paths)} files...")
 
     if rows:
-        manifest_path = output_root / "preprocessing_manifest.csv"
         write_manifest(manifest_path, rows)
-        n_clipped = sum(1 for row in rows if row["clipping_avoided_by_rescale"])
+        n_clipped = sum(1 for row in rows if row["clipping_avoided_by_rescale"] is True or row["clipping_avoided_by_rescale"] == "True")
         print(f"Wrote manifest: {manifest_path}")
         if n_clipped:
             print(f"[WARN] {n_clipped} file(s) needed peak rescaling after RMS normalization.")
 
-    print(f"Done. Processed {len(rows)} file(s); skipped {skipped} existing file(s).")
+    incomplete_marker.unlink()
+    print(f"Done. Processed {len(rows) - skipped} file(s); reused {skipped} existing file(s).")
 
 
 if __name__ == "__main__":

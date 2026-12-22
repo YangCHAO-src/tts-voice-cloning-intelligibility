@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Analyze WavLM target-speaker similarity for clean stimuli."""
+"""Analyze WavLM human–clone speaker similarity for clean stimuli."""
 
 from __future__ import annotations
 
@@ -272,7 +272,7 @@ def run_paired_tests(speaker_means: list[dict[str, object]]) -> list[dict[str, o
     return test_rows
 
 
-# Merge descriptive rows and paired-test rows into the dissertation-facing table.
+# Merge descriptive rows and paired-test rows into the results table.
 def build_results_table(
     condition_summary: list[dict[str, object]],
     paired_tests: list[dict[str, object]],
@@ -336,7 +336,7 @@ def setup_matplotlib():
     return plt
 
 
-# Draw the dissertation-facing WavLM similarity figure as a single PNG.
+# Draw the WavLM similarity figure.
 def plot_similarity_figure(
     rows: list[dict[str, str]],
     condition_summary: list[dict[str, object]],
@@ -444,10 +444,10 @@ def plot_similarity_figure(
 
     ax.set_xticks(x_ticks)
     ax.set_xticklabels(x_labels)
-    ax.set_ylabel("WavLM cosine similarity to human centroid")
+    ax.set_ylabel("Human–clone speaker similarity (cosine)")
     ax.set_xlabel("Speech condition")
     ax.set_ylim(0.76, 1.005)
-    ax.set_title("WavLM Target-Speaker Similarity Across Speech Conditions")
+    ax.set_title("WavLM human–clone speaker similarity across speech conditions")
 
     legend_handles = [
         plt.Line2D([0], [0], marker="o", linestyle="", markerfacecolor="white", markeredgecolor="#111111", label="Zero-shot"),
@@ -537,7 +537,7 @@ def main() -> None:
     plot_similarity_figure(
         rows,
         condition_summary,
-        FIGURES_DIR / "wavlm_target_speaker_similarity_by_condition.png",
+        FIGURES_DIR / "wavlm_human_clone_similarity_analysis_diagnostic.png",
     )
     print(f"Wrote WavLM similarity outputs to: {ANALYSIS_ROOT}")
 

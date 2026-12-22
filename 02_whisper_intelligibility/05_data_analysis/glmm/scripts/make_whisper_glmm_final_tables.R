@@ -43,23 +43,23 @@ fmt_prob <- function(x) {
   ifelse(is.na(x), "--", sprintf("%.3f", as.numeric(x)))
 }
 
-# Format a probability difference already expressed in percentage points.
+# Format a probability difference already expressed as 100 times an absolute probability difference.
 fmt_pp <- function(x) {
   x <- as.numeric(x)
-  ifelse(is.na(x), "--", sprintf("%+.1f pp", x))
+  ifelse(is.na(x), "--", sprintf("%+.1f%%", x))
 }
 
-# Convert a probability-scale difference to percentage points for reporting.
+# Convert a probability-scale difference to an absolute percentage difference for reporting.
 fmt_pp_from_prob <- function(x) {
   fmt_pp(100 * as.numeric(x))
 }
 
-# Format lower and upper confidence limits expressed in percentage points.
+# Format lower and upper confidence limits expressed as 100 times an absolute probability difference.
 fmt_ci_pp <- function(lwr, upr) {
   ifelse(
     is.na(lwr) | is.na(upr),
     "--",
-    sprintf("[%+.1f, %+.1f pp]", as.numeric(lwr), as.numeric(upr))
+    sprintf("[%+.1f%%, %+.1f%%]", as.numeric(lwr), as.numeric(upr))
   )
 }
 
@@ -87,13 +87,13 @@ result_label <- function(diff_pp, significant, positive_text, negative_text) {
   )
 }
 
-# Convert internal condition IDs into dissertation-facing condition labels.
+# Convert condition IDs into display labels for the result tables.
 condition_label <- function(x) {
   recode(
     x,
     "human_original" = "Human original",
-    "cosyvoice3_finetune" = "CosyVoice3 fine-tuning",
-    "cosyvoice3_zeroshot" = "CosyVoice3 zero-shot",
+    "cosyvoice3_finetune" = "Fun-CosyVoice3 fine-tuning",
+    "cosyvoice3_zeroshot" = "Fun-CosyVoice3 zero-shot",
     "elevenlabs_clone" = "ElevenLabs clone",
     "f5_tts_finetune" = "F5-TTS fine-tuning",
     "f5_tts_zeroshot" = "F5-TTS zero-shot",
@@ -112,17 +112,20 @@ term_label_main <- c(
 )
 
 term_label_version <- c(
-  model = "TTS model",
-  version = "Cloning regime",
+  model = "Voice-cloning system",
+  version = "Cloning strategy",
   snr_f = "SNR",
-  "model:version" = "TTS model x cloning regime",
-  "model:snr_f" = "TTS model x SNR",
-  "version:snr_f" = "Cloning regime x SNR",
-  "model:version:snr_f" = "TTS model x cloning regime x SNR"
+  "model:version" = "Voice-cloning system x cloning strategy",
+  "model:snr_f" = "Voice-cloning system x SNR",
+  "version:snr_f" = "Cloning strategy x SNR",
+  "model:version:snr_f" = "Voice-cloning system x cloning strategy x SNR"
 )
 
 # Write one final table CSV to the retained table directory.
 write_table_csv <- function(df, stem) {
+  names(df)[names(df) == "Model"] <- "Voice-cloning system"
+  df <- df %>%
+    mutate(across(where(is.character), ~ sub("^CosyVoice3", "Fun-CosyVoice3", .x)))
   readr::write_csv(df, file.path(out_dir, paste0(stem, ".csv")))
 }
 
@@ -173,7 +176,7 @@ table2 <- read_required(file.path(stats_dir, "overall_vs_human_by_snr_holm.csv")
     `Synthetic condition`,
     `Human EMM (prob.)` = fmt_prob(human_prob),
     `Synthetic EMM (prob.)` = fmt_prob(condition_prob),
-    `Difference vs human` = fmt_pp(diff_pp_num),
+    `Difference vs human (%)` = fmt_pp(diff_pp_num),
     `Holm p` = fmt_p_from_numeric(p.value),
     Result = result_label(
       diff_pp_num,
@@ -198,13 +201,13 @@ table3 <- overall_equal_emm %>%
     `Speech condition` = speech_condition,
     `Overall predicted accuracy` = paste0(sprintf("%.1f", accuracy_percent), "%"),
     `95% CI` = sprintf("[%.1f%%, %.1f%%]", ci_lower_percent, ci_upper_percent),
-    `Difference vs human` = if_else(condition_id == "human_original", "Reference", fmt_pp_from_prob(prob_diff)),
+    `Difference vs human (%)` = if_else(condition_id == "human_original", "Reference", fmt_pp_from_prob(prob_diff)),
     `Holm p` = if_else(condition_id == "human_original", "--", fmt_p_from_numeric(p.value))
   )
 write_table_csv(table3, "glmm1_table3_equal_snr_vs_human_contrasts")
 
 message("Writing GLMM2 final CSV tables...")
-# GLMM2 table 1 reports omnibus tests for model, cloning regime, SNR, and interactions.
+# GLMM2 table 1 reports omnibus tests for system, cloning strategy, SNR, and interactions.
 table4 <- read_required(file.path(stats_dir, "version_model_fixed_effect_tests.csv")) %>%
   mutate(
     term_label = unname(term_label_version[term]),
@@ -247,7 +250,7 @@ table5 <- read_required(file.path(stats_dir, "version_finetuning_vs_zeroshot_by_
     SNR = fmt_snr(snr_f),
     `Zero-shot EMM (prob.)` = fmt_prob(prob_zero_shot),
     `Fine-tuning EMM (prob.)` = fmt_prob(prob_fine_tuning),
-    `FT - ZS` = fmt_pp(diff_pp_num),
+    `FT - ZS (%)` = fmt_pp(diff_pp_num),
     `Holm p` = fmt_p_from_numeric(p.value),
     Result = result_label(
       diff_pp_num,

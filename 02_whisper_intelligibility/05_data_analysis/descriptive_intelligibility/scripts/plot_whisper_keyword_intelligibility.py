@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Plot descriptive Whisper keyword-correct rates by condition and SNR."""
+"""Plot descriptive Whisper keyword recognition accuracy by condition and SNR."""
 
 import csv
 from pathlib import Path
@@ -11,8 +11,6 @@ ANALYSIS_ROOT = Path(__file__).resolve().parents[1]
 SUMMARY = ANALYSIS_ROOT / "summaries" / "summary_by_condition_snr.csv"
 PLOTS_DIR = ANALYSIS_ROOT / "figures"
 
-# Conditions are ordered to match the experimental design rather than the
-# default alphabetical order used by Python dictionaries or CSV readers.
 CONDITION_ORDER = [
     "human_original",
     "xtts_v2_finetune",
@@ -26,8 +24,6 @@ CONDITION_ORDER = [
     "elevenlabs_clone",
 ]
 
-# The legend order places the human-original reference and ElevenLabs benchmark
-# before the paired zero-shot and fine-tuned open-source systems.
 LEGEND_ORDER = [
     "human_original",
     "elevenlabs_clone",
@@ -49,8 +45,8 @@ DISPLAY_LABELS = {
     "f5_tts_zeroshot": "F5-TTS zero-shot",
     "fish_audio_finetune": "Fish Audio fine-tuned",
     "fish_audio_zeroshot": "Fish Audio zero-shot",
-    "cosyvoice3_finetune": "CosyVoice3 fine-tuned",
-    "cosyvoice3_zeroshot": "CosyVoice3 zero-shot",
+    "cosyvoice3_finetune": "Fun-CosyVoice3 fine-tuned",
+    "cosyvoice3_zeroshot": "Fun-CosyVoice3 zero-shot",
     "elevenlabs_clone": "ElevenLabs clone",
 }
 
@@ -81,13 +77,11 @@ MARKERS = {
 }
 
 
-# Load the condition-by-SNR summary written by the keyword scoring step.
 def read_rows():
     with SUMMARY.open(newline="", encoding="utf-8-sig") as f:
         return list(csv.DictReader(f))
 
 
-# Draw the main all-condition line plot used for descriptive inspection.
 def plot_lines(data, output_stem, y_limits=(0.2, 1.0), y_tick_step=0.05):
     PLOTS_DIR.mkdir(parents=True, exist_ok=True)
     snrs = [-6, -3, 0, 3]
@@ -98,8 +92,6 @@ def plot_lines(data, output_stem, y_limits=(0.2, 1.0), y_tick_step=0.05):
     for condition in CONDITION_ORDER:
         linestyle = "-" if condition.endswith("finetune") or condition in {"human_original", "elevenlabs_clone"} else "--"
         linewidth = 4.0 if condition == "human_original" else 3.25
-        # Fine-tuned, human-original, and ElevenLabs conditions use solid
-        # lines; zero-shot conditions use dashed lines for quick visual grouping.
         line = ax.plot(
             snrs,
             [data[condition][snr] for snr in snrs],
@@ -113,7 +105,7 @@ def plot_lines(data, output_stem, y_limits=(0.2, 1.0), y_tick_step=0.05):
         handle_by_condition[condition] = line
 
     ax.set_xlabel("SNR (dB)", fontsize=27)
-    ax.set_ylabel("Keyword-correct rate (KCR)", fontsize=27)
+    ax.set_ylabel("Keyword recognition accuracy", fontsize=27)
     ax.set_xticks(snrs)
     ax.set_ylim(*y_limits)
     tick_count = round((y_limits[1] - y_limits[0]) / y_tick_step)
@@ -142,30 +134,26 @@ def plot_lines(data, output_stem, y_limits=(0.2, 1.0), y_tick_step=0.05):
     plt.close(fig)
 
 
-# Draw a compact condition-by-SNR heatmap from the same summary table.
 def plot_heatmap(data):
     PLOTS_DIR.mkdir(parents=True, exist_ok=True)
     snrs = [-6, -3, 0, 3]
     matrix = [[data[condition][snr] for snr in snrs] for condition in CONDITION_ORDER]
     fig, ax = plt.subplots(figsize=(7.8, 6.2), constrained_layout=True)
-    image = ax.imshow(matrix, cmap="viridis", vmin=0, vmax=1, aspect="auto")
-    ax.set_title("Whisper keyword-correct rate by condition and SNR")
+    im = ax.imshow(matrix, cmap="viridis", vmin=0, vmax=1, aspect="auto")
+    ax.set_title("Whisper keyword recognition accuracy by condition and SNR")
     ax.set_xticks(range(len(snrs)), [f"{snr:+d}" for snr in snrs])
     ax.set_xlabel("SNR (dB)")
     ax.set_yticks(range(len(CONDITION_ORDER)), [DISPLAY_LABELS[c] for c in CONDITION_ORDER])
-
     for y, row in enumerate(matrix):
         for x, value in enumerate(row):
-            text_color = "white" if value < 0.55 else "black"
-            ax.text(x, y, f"{value:.3f}", ha="center", va="center", fontsize=8.5, color=text_color)
-
-    cbar = fig.colorbar(image, ax=ax)
-    cbar.set_label("Keyword correct rate")
+            ax.text(x, y, f"{value:.3f}", ha="center", va="center", fontsize=8.5,
+                    color="white" if value < 0.55 else "black")
+    cbar = fig.colorbar(im, ax=ax)
+    cbar.set_label("Keyword recognition accuracy")
     fig.savefig(PLOTS_DIR / "whisper_large_v3_keyword_intelligibility_heatmap_condition_snr.png", dpi=300)
     plt.close(fig)
 
 
-# Assemble the summary matrix and regenerate the retained descriptive figures.
 def main():
     rows = read_rows()
     data = {condition: {} for condition in CONDITION_ORDER}
@@ -188,13 +176,10 @@ def main():
         data,
         output_stem="whisper_large_v3_keyword_intelligibility_by_snr_all_conditions",
         y_limits=(0.2, 1.0),
-        y_tick_step=0.1,
+        y_tick_step=0.05,
     )
     plot_heatmap(data)
-
     print("wrote", PLOTS_DIR / "whisper_large_v3_keyword_intelligibility_by_snr_all_conditions.png")
-    print("wrote", PLOTS_DIR / "whisper_large_v3_keyword_intelligibility_heatmap_condition_snr.png")
-
 
 if __name__ == "__main__":
     main()

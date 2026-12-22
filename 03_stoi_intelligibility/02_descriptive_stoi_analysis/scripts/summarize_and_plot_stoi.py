@@ -162,7 +162,7 @@ def summarize_by_condition_snr(rows: list[dict[str, str]]) -> list[dict[str, obj
     return summary_rows
 
 
-# Build the dissertation range table from the condition-by-SNR means.
+# Build the SNR range table from the condition-by-SNR means.
 def summarize_ranges(summary_rows: list[dict[str, object]]) -> list[dict[str, object]]:
     rows_by_snr: dict[int, list[dict[str, object]]] = defaultdict(list)
     for row in summary_rows:
