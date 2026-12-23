@@ -7,7 +7,7 @@
     "primary_score": "cosine similarity to same-speaker human-original centroid"
   },
   "stimuli": {
-    "huggingface_dataset": "yang-chao/tts-intelligibility-stimuli",
+    "huggingface_dataset": "yang-chao/voice-cloning-tts-intelligibility-stimuli",
     "clean_audio_root": "clean/",
     "n_clean_test80_conditions": 10,
     "n_speakers": 10,

@@ -9,7 +9,7 @@
     "clean_reference_policy": "Pair each noisy utterance with the clean stimulus from the same condition, speaker, and sentence."
   },
   "stimuli": {
-    "huggingface_dataset": "yang-chao/tts-intelligibility-stimuli",
+    "huggingface_dataset": "yang-chao/voice-cloning-tts-intelligibility-stimuli",
     "clean_manifest": "manifests/clean_stimuli_manifest.csv",
     "noisy_manifest": "manifests/noisy_ssn_4snr_manifest.csv",
     "snr_db": [

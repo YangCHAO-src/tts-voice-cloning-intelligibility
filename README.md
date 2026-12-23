@@ -2,7 +2,7 @@
 
 This repository contains the reproducible code, manifests, configuration files, analysis inputs, retained CSV outputs, and PNG figures for a voice-cloning intelligibility study. It is organized as a staged research pipeline: stimulus preparation first, then objective intelligibility scoring, validation against human-listener data, predicted-naturalness assessment, and human–clone speaker similarity assessment.
 
-The final clean/noisy stimuli are stored in the Hugging Face dataset [`yang-chao/tts-intelligibility-stimuli`](https://huggingface.co/datasets/yang-chao/tts-intelligibility-stimuli). The selected speaker-specific fine-tuned checkpoints and adapters are stored in the Hugging Face model repository [`yang-chao/tts-speaker-specific-fine-tuning`](https://huggingface.co/yang-chao/tts-speaker-specific-fine-tuning). Access notes are documented in `data_registry/`.
+The final clean/noisy stimuli are stored in the Hugging Face dataset [`yang-chao/voice-cloning-tts-intelligibility-stimuli`](https://huggingface.co/datasets/yang-chao/voice-cloning-tts-intelligibility-stimuli). The selected speaker-specific fine-tuned checkpoints and adapters are stored in the Hugging Face model repository [`yang-chao/voice-cloning-tts-fine-tuned-checkpoints`](https://huggingface.co/yang-chao/voice-cloning-tts-fine-tuned-checkpoints). Access notes are documented in `data_registry/`.
 
 ## Stage Layout
 

@@ -85,14 +85,14 @@ Fish Audio S2-Pro 576.
 The full ARU Speech Corpus source audio is not redistributed wholesale in this repository. Reproduction of data preparation and fine-tuning should use the official ARU dataset source together with the manifests in this stage folder.
 
 The released clean and noisy test80 stimuli are stored as a separate
-Hugging Face dataset: [`yang-chao/tts-intelligibility-stimuli`](https://huggingface.co/datasets/yang-chao/tts-intelligibility-stimuli).
+Hugging Face dataset: [`yang-chao/voice-cloning-tts-intelligibility-stimuli`](https://huggingface.co/datasets/yang-chao/voice-cloning-tts-intelligibility-stimuli).
 The noise waveform itself is not stored in this source repository. The mixer
 accepts a locally supplied waveform through `--noise-wav`. Reproducing the
 exact mixed waveforms requires the original masker from an authorized source.
 
 The selected speaker-specific fine-tuned checkpoints and adapters are stored in
 the Hugging Face model repository
-[`yang-chao/tts-speaker-specific-fine-tuning`](https://huggingface.co/yang-chao/tts-speaker-specific-fine-tuning).
+[`yang-chao/voice-cloning-tts-fine-tuned-checkpoints`](https://huggingface.co/yang-chao/voice-cloning-tts-fine-tuned-checkpoints).
 Those files are used when reproducing the fine-tuned test80 generation without
 rerunning all speaker-specific fine-tuning jobs.
 

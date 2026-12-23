@@ -10,7 +10,7 @@
     ]
   },
   "stimuli": {
-    "huggingface_dataset": "yang-chao/tts-intelligibility-stimuli",
+    "huggingface_dataset": "yang-chao/voice-cloning-tts-intelligibility-stimuli",
     "clean_manifest": "manifests/clean_stimuli_manifest.csv",
     "n_conditions": 10,
     "n_speakers": 10,

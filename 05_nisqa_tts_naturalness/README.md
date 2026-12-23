@@ -30,7 +30,7 @@ For failure screening, the lowest-scoring 20% of utterances in each open-source 
 
    ```bash
    python 01_nisqa_computation/run_nisqa_tts_on_clean_stimuli.py \
-     --dataset-root /path/to/downloaded/tts-intelligibility-stimuli \
+     --dataset-root /path/to/downloaded/voice-cloning-tts-intelligibility-stimuli \
      --nisqa-root /path/to/NISQA
    ```
 

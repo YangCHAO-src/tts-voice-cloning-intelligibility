@@ -2,7 +2,7 @@
 
 ## Final Stimuli
 
-- Repository: [`yang-chao/tts-intelligibility-stimuli`](https://huggingface.co/datasets/yang-chao/tts-intelligibility-stimuli)
+- Repository: [`yang-chao/voice-cloning-tts-intelligibility-stimuli`](https://huggingface.co/datasets/yang-chao/voice-cloning-tts-intelligibility-stimuli)
 - Type: Hugging Face dataset
 - Contents: final clean test80 stimuli, SSN-mixed noisy stimuli at `-6`, `-3`, `0`, and `+3` dB SNR, and dataset-level manifests.
 - Key paths: `clean/`, `noisy_4snr/`, and dataset-level `manifests/`.

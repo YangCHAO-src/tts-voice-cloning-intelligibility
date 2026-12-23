@@ -6,7 +6,7 @@ Example:
 
 ```bash
 python run_nisqa_tts_on_clean_stimuli.py \
-  --dataset-root /path/to/downloaded/tts-intelligibility-stimuli \
+  --dataset-root /path/to/downloaded/voice-cloning-tts-intelligibility-stimuli \
   --nisqa-root /path/to/NISQA \
   --pretrained-model weights/nisqa_tts.tar \
   --batch-size 32 \

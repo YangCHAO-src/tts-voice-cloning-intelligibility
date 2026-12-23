@@ -29,7 +29,7 @@ The statistical analysis uses speaker-level means as the inferential unit: the 8
 
    ```bash
    python 01_wavlm_similarity_computation/compute_wavlm_similarity_to_human_centroid.py \
-     --clean-root /path/to/downloaded/tts-intelligibility-stimuli/clean \
+     --clean-root /path/to/downloaded/voice-cloning-tts-intelligibility-stimuli/clean \
      --aru-library-root /path/to/ARU_22kHz_by_speaker
    ```
 

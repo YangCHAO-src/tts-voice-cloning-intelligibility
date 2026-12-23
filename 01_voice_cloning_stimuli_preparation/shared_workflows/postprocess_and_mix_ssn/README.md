@@ -63,7 +63,7 @@ stimuli dataset can use:
 
 ```sh
 python ssn_mixing/mix_all_conditions_with_ssn.py \
-  --project-root /path/to/tts-intelligibility-stimuli \
+  --project-root /path/to/voice-cloning-tts-intelligibility-stimuli \
   --condition-roots-json ssn_mixing/condition_roots.dataset_example.json \
   --validate-only
 ```

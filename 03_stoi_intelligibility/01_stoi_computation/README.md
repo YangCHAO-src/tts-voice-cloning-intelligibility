@@ -6,7 +6,7 @@ Example:
 
 ```bash
 python compute_stoi_scores.py \
-  --dataset-root /path/to/downloaded/tts-intelligibility-stimuli \
+  --dataset-root /path/to/downloaded/voice-cloning-tts-intelligibility-stimuli \
   --workers 8
 ```
 

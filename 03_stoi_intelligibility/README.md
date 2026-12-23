@@ -27,7 +27,7 @@ The retained analysis uses classical STOI (`extended=False`) at a target samplin
 
    ```bash
    python 01_stoi_computation/compute_stoi_scores.py \
-     --dataset-root /path/to/downloaded/tts-intelligibility-stimuli \
+     --dataset-root /path/to/downloaded/voice-cloning-tts-intelligibility-stimuli \
      --workers 8
    ```
 

@@ -36,14 +36,14 @@ Whisper keyword recognition accuracy is treated as an ASR-based intelligibility 
 
    ```bash
    python 01_manifest_preparation/build_whisper_manifest.py \
-     --stimuli-root /path/to/downloaded/tts-intelligibility-stimuli
+     --stimuli-root /path/to/downloaded/voice-cloning-tts-intelligibility-stimuli
    ```
 
 2. Transcribe the noisy stimuli:
 
    ```bash
    python 02_asr_transcription/run_whisper_transcribe.py \
-     --audio-root /path/to/downloaded/tts-intelligibility-stimuli
+     --audio-root /path/to/downloaded/voice-cloning-tts-intelligibility-stimuli
    ```
 
 3. Score keyword intelligibility:

@@ -155,7 +155,7 @@ def build_audio_manifest(args: argparse.Namespace) -> list[dict[str, object]]:
                 "row_type": "human_centroid",
                 "speaker": speaker,
                 "sentence_key": sentence_key,
-                "source_set": "tts-intelligibility-stimuli",
+                "source_set": "voice-cloning-tts-intelligibility-stimuli",
                 "relative_audio_path": str(path.relative_to(args.clean_root.parent)),
                 "audio_path": str(path),
             }
@@ -179,7 +179,7 @@ def build_audio_manifest(args: argparse.Namespace) -> list[dict[str, object]]:
                     "row_type": condition.row_type,
                     "speaker": speaker,
                     "sentence_key": sentence_key,
-                    "source_set": "tts-intelligibility-stimuli",
+                    "source_set": "voice-cloning-tts-intelligibility-stimuli",
                     "relative_audio_path": str(path.relative_to(args.clean_root.parent)),
                     "audio_path": str(path),
                 }
