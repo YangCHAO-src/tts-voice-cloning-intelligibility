@@ -1,17 +1,17 @@
 Voice-cloning system,SNR,Zero-shot EMM (prob.),Fine-tuning EMM (prob.),FT - ZS (%),Holm p,Result
-Fun-CosyVoice3,-6 dB,0.439,0.394,-4.6%,<.001,fine-tuning lower
-F5-TTS,-6 dB,0.326,0.314,-1.2%,.302,n.s.
-Fish Audio,-6 dB,0.245,0.233,-1.2%,.230,n.s.
+Fun-CosyVoice3,-6 dB,0.439,0.394,-4.6%,.002,fine-tuning lower
+F5-TTS,-6 dB,0.326,0.314,-1.2%,1.000,n.s.
+Fish Audio,-6 dB,0.245,0.233,-1.2%,1.000,n.s.
 XTTS-v2,-6 dB,0.284,0.367,+8.3%,<.001,fine-tuning higher
 Fun-CosyVoice3,-3 dB,0.816,0.775,-4.1%,<.001,fine-tuning lower
-F5-TTS,-3 dB,0.716,0.718,+0.2%,.853,n.s.
-Fish Audio,-3 dB,0.701,0.668,-3.3%,.003,fine-tuning lower
-XTTS-v2,-3 dB,0.736,0.751,+1.5%,.153,n.s.
-Fun-CosyVoice3,0 dB,0.942,0.930,-1.1%,.019,fine-tuning lower
-F5-TTS,0 dB,0.917,0.925,+0.8%,.143,n.s.
-Fish Audio,0 dB,0.924,0.914,-1.1%,.053,n.s.
-XTTS-v2,0 dB,0.916,0.921,+0.5%,.335,n.s.
-Fun-CosyVoice3,+3 dB,0.973,0.969,-0.4%,.208,n.s.
-F5-TTS,+3 dB,0.968,0.971,+0.2%,.452,n.s.
-Fish Audio,+3 dB,0.976,0.971,-0.5%,.096,n.s.
-XTTS-v2,+3 dB,0.969,0.968,-0.1%,.832,n.s.
+F5-TTS,-3 dB,0.716,0.718,+0.2%,1.000,n.s.
+Fish Audio,-3 dB,0.701,0.668,-3.3%,.040,fine-tuning lower
+XTTS-v2,-3 dB,0.736,0.751,+1.5%,1.000,n.s.
+Fun-CosyVoice3,0 dB,0.942,0.930,-1.1%,.229,n.s.
+F5-TTS,0 dB,0.917,0.925,+0.8%,1.000,n.s.
+Fish Audio,0 dB,0.924,0.914,-1.1%,.584,n.s.
+XTTS-v2,0 dB,0.916,0.921,+0.5%,1.000,n.s.
+Fun-CosyVoice3,+3 dB,0.973,0.969,-0.4%,1.000,n.s.
+F5-TTS,+3 dB,0.968,0.971,+0.2%,1.000,n.s.
+Fish Audio,+3 dB,0.976,0.971,-0.5%,.964,n.s.
+XTTS-v2,+3 dB,0.969,0.968,-0.1%,1.000,n.s.

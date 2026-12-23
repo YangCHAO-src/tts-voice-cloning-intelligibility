@@ -140,9 +140,11 @@ version_ft_vs_zs <- as.data.frame(
   contrast(
     emm_version,
     method = list("fine-tuning / zero-shot" = c(-1, 1)),
-    adjust = "holm"
+    adjust = "none"
   )
 )
+# Adjust the 16 system-by-SNR contrasts as one family.
+version_ft_vs_zs$p.value <- p.adjust(version_ft_vs_zs$p.value, method = "holm")
 readr::write_csv(version_ft_vs_zs, file.path(output_dir, "version_finetuning_vs_zeroshot_by_model_snr_holm.csv"))
 
 # Combine selected and fallback diagnostics from both GLMM families.
